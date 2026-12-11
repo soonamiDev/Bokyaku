@@ -802,4 +802,101 @@
       </div>
       <div class="archive-banner">
         <p>
-          Read full dossiers, motifs, and quotes
+          Read full dossiers, motifs, and quotes of everyone bound to the mountain shrine—from Yui and her classmates to the shrine attendant and Mizuki.
+        </p>
+        <a href="characters.html" class="btn btn-primary">Open Character Archive Page</a>
+      </div>
+    </section>
+
+    <div class="divider reveal">❖ ✿ ❖</div>
+
+    <!-- FEATURES -->
+    <section id="features" class="reveal">
+      <div class="section-header">
+        <span>SYSTEM // GAMEPLAY</span>
+        <h2>WHAT AWAITS IN THE MIST</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-num">01 // ATMOSPHERE</div>
+          <h3>Japanese Folklore Horror</h3>
+          <p>Inspired by Shinto shrine rituals, cursed mountain legends, and the ominous symbolism of red spider lilies.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">02 // CHOICES</div>
+          <h3>Branching Fates</h3>
+          <p>Every decision in the fog shapes the trust between the girls and determines who survives the night.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">03 // ARCHIVES</div>
+          <h3>Shrine Chronicles</h3>
+          <p>Collect lost records, ritual talismans, and character files to piece together the truth behind the sacrifice.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER / SOCIALS -->
+  <footer id="socials" class="reveal">
+    <div class="studio-badge">SOONAMI DEV // SOLO INDIE STUDIO</div>
+    <p class="studio-note">
+      Crafted with passion and sleepless nights by <strong>semiesha</strong>. Follow <em>Bokyaku</em> for devlogs, character archives, and release news.
+    </p>
+
+    <div class="socials-grid">
+      <a href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
+        Telegram
+        <span class="sub">Devlog &amp; News</span>
+      </a>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
+        Discord
+        <span class="sub">Community</span>
+      </a>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
+        YouTube
+        <span class="sub">Trailers &amp; Clips</span>
+      </a>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
+        TikTok
+        <span class="sub">Shorts &amp; Vibe</span>
+      </a>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
+        X / Twitter
+        <span class="sub">Updates &amp; Art</span>
+      </a>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
+        Itch.io
+        <span class="sub">Builds &amp; Page</span>
+      </a>
+    </div>
+
+    <div class="copyright">
+      © 2026 SOONAMI DEV (SEMIESHA) — ALL RIGHTS RESERVED. BOKYAKU (忘却)
+    </div>
+  </footer>
+
+  <script>
+    const petalsContainer = document.getElementById('petals');
+    for (let i = 0; i < 20; i++) {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = (9 + Math.random() * 12) + 's';
+      petal.style.animationDelay = (Math.random() * 10) + 's';
+      petal.style.transform = `scale(${0.6 + Math.random() * 0.7})`;
+      petalsContainer.appendChild(petal);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
