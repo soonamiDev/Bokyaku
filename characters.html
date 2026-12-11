@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Character Archive — BOKYAKU | Soonami Dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+JP:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #09080c;
+      --bg-card: #120f16;
+      --bg-panel: #19141f;
+      --crimson: #8e1c2b;
+      --crimson-bright: #c92a3e;
+      --rose-muted: #9e6b74;
+      --gold-dust: #d8c7b3;
+      --text-main: #e8dfd5;
+      --text-dim: #9c9196;
+      --border-ornament: rgba(158, 107, 116, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(142, 28, 43, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 85% 60%, rgba(45, 32, 54, 0.25) 0%, transparent 50%);
+    }
+
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      opacity: 0.04;
+      background-image: radial-gradient(circle at 10px 10px, #d8c7b3 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .mist-drift {
+      position: fixed;
+      inset: -15% -20%;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 55% 35% at 20% 75%, rgba(216, 199, 179, 0.05), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 35%, rgba(142, 28, 43, 0.08), transparent 70%);
+      animation: mistMove 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes mistMove {
+      0% { transform: translate3d(-2%, 1%, 0) scale(1); }
+      50% { transform: translate3d(2.5%, -1.5%, 0) scale(1.04); }
+      100% { transform: translate3d(-1.5%, -2%, 0) scale(1.02); }
+    }
+
+    .fog-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: linear-gradient(180deg, rgba(9,8,12,0.18) 0%, rgba(25,20,31,0.32) 55%, rgba(9,8,12,0.92) 100%);
+    }
+
+    .petals-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -20px;
+      width: 10px;
+      height: 16px;
+      background: linear-gradient(135deg, #c92a3e, #5c0f19);
+      border-radius: 50% 0 50% 50%;
+      opacity: 0.55;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(110vh) rotate(360deg) translateX(70px); opacity: 0; }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(9, 8, 12, 0.88);
+      border-bottom: 1px solid var(--border-ornament);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--gold-dust);
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      font-size: 1.2rem;
+    }
+
+    .brand-kanji {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.9rem;
+      color: var(--crimson-bright);
+    }
+
+    .back-link {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dust);
+      text-decoration: none;
+      border: 1px solid var(--border-ornament);
+      background: var(--bg-panel);
+      padding: 0.5rem 1rem;
+      transition: all 0.25s ease;
+    }
+
+    .back-link:hover {
+      border-color: var(--crimson-bright);
+      background: rgba(142, 28, 43, 0.25);
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 2rem;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      animation: fadeIn 0.7s ease;
+    }
+
+    .page-header span {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--crimson-bright);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      color: var(--gold-dust);
+      letter-spacing: 0.16em;
+    }
+
+    .char-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .char-tab {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      padding: 0.65rem 1.15rem;
+      background: var(--bg-panel);
+      color: var(--text-dim);
+      border: 1px solid var(--border-ornament);
+      cursor: pointer;
+      transition: all 0.25s;
+      text-transform: uppercase;
+    }
+
+    .char-tab.active,
+    .char-tab:hover {
+      color: var(--gold-dust);
+      border-color: var(--crimson-bright);
+      background: rgba(142, 28, 43, 0.22);
+    }
+
+    .archive-card {
+      display: none;
+      background: var(--bg-card);
+      border: 2px solid var(--border-ornament);
+      padding: 2.5rem;
+      position: relative;
+      animation: fadeIn 0.45s ease;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .archive-card.active {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .char-portrait {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: radial-gradient(circle at center, #261b29 0%, #0d0a10 100%);
+      border: 1px solid var(--border-ornament);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .char-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .archive-card:hover .char-portrait img {
+      transform: scale(1.03);
+    }
+
+    .portrait-placeholder {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--rose-muted);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+    }
+
+    .record-header {
+      text-align: center;
+      border: 1px solid var(--border-ornament);
+      background: var(--bg-panel);
+      padding: 0.45rem 1rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: var(--rose-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .char-name-block {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .char-name-block h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.8rem;
+      letter-spacing: 0.2em;
+      color: var(--gold-dust);
+      line-height: 1.1;
+    }
+
+    .char-kanji {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.1rem;
+      color: var(--crimson-bright);
+      margin: 0.3rem 0;
+    }
+
+    .char-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      color: var(--text-main);
+    }
+
+    .char-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .char-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      padding: 0.35rem 0.8rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-ornament);
+      color: var(--gold-dust);
+    }
+
+    .char-bio {
+      font-size: 1.18rem;
+      color: var(--text-main);
+      margin-bottom: 1.5rem;
+    }
+
+    .char-quote {
+      border-top: 1px solid var(--border-ornament);
+      padding-top: 1.2rem;
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--gold-dust);
+      text-align: center;
+    }
+
+    .bottom-nav {
+      margin-top: 2.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.8rem;
+      text-decoration: none;
+      border: 1px solid var(--rose-muted);
+      background: var(--bg-panel);
+      color: var(--gold-dust);
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--crimson-bright);
+      background: rgba(142, 28, 43, 0.25);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      margin-top: 5rem;
+      border-top: 1px solid var(--border-ornament);
+      background: rgba(12, 10, 16, 0.95);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: #665d63;
+      letter-spacing: 0.12em;
+    }
+
+    @media (max-width: 860px) {
+      .archive-card.active {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <div class="mist-drift"></div>
+  <div class="fog-layer"></div>
+  <div class="petals-container" id="petals"></div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <span class="brand-title">BOKYAKU</span>
+        <span class="brand-kanji">忘却</span>
+      </a>
+      <a href="index.html" class="back-link">← Back to Main Page</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <span>BOKYAKU // CHARACTER ARCHIVE</span>
+      <h1>SHRINE CHRONICLES</h1>
+    </div>
+
+    <div class="char-tabs">
+      <button class="char-tab active" data-char="yui" onclick="switchChar('yui', this)">001 // YUI</button>
+      <button class="char-tab" data-char="shiori" onclick="switchChar('shiori', this)">002 // SHIORI</button>
+      <button class="char-tab" data-char="miu" onclick="switchChar('miu', this)">003 // MIU</button>
+      <button class="char-tab" data-char="hina" onclick="switchChar('hina', this)">004 // HINA</button>
+      <button class="char-tab" data-char="rin" onclick="switchChar('rin', this)">005 // RIN</button>
+      <button class="char-tab" data-char="norimiko" onclick="switchChar('norimiko', this)">006 // NORIMIKO</button>
+      <button class="char-tab" data-char="mizuki" onclick="switchChar('mizuki', this)">007 // MIZUKI</button>
+    </div>
+
+    <!-- No. 001: YUI -->
+    <div class="archive-card active" id="char-yui">
+      <div class="char-portrait">
+        <img src="yui.png" alt="Yui" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="portrait-placeholder" style="display:none;">
+          [ SPRITE: yui.png ]<br><br>
+          Положите yui.png рядом с characters.html
+        </div>
+      </div>
+      <div>
+        <div class="record-header">BOKYAKU // CHARACTER ARCHIVE — RECORD No. 001</div>
+        <div class="char-name-block">
+          <h2>YUI</h2>
+          <div class="char-kanji">忘却</div>
+          <div class="char-title">THE PROTAGONIST</div>
+        </div>
+        <div class="char-tags">
+          <span class="char-tag">STATUS // UNACCOUNTED FOR</span>
+          <span class="char-tag">AGE // 17</span>
+          <span class="char-tag">ROLE // OLDER SISTER</span>
+          <span class="char-tag">MOTIF // CROSS HAIRPIN, FORGOTTEN OFFERING</span>
+        </div>
+        <p class="char-bio">
+          A responsible teenager who brought her friends to the mountain shrine for an annual offering. Separated by the creeping white mist, she must navigate the boundary between life and shadows to find those she lost.
+        </p>
+        <div class="char-quote">
+          “We only came to make an offering... Why can’t I hear anyone’s voice?”
+        </div>
+      </div>
+    </div>
+
+    <!-- No. 002: SHIORI -->
+    <div class="archive-card" id="char-shiori">
+      <div class="char-portrait">
+        <img src="shiori.png" alt="Shiori" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="portrait-placeholder" style="display:none;">
+          [ SPRITE: shiori.png ]<br><br>
+          Положите shiori.png рядом с characters.html
+        </div>
+      </div>
+      <div>
+        <div class="record-header">BOKYAKU // CHARACTER ARCHIVE — RECORD No. 002</div>
+        <div class="char-name-block">
+          <h2>SHIORI</h2>
+          <div class="char-kanji">栞</div>
+          <div class="char-title">THE MOST POPULAR GIRL</div>
+        </div>
+        <div class="char-tags">
+          <span class="char-tag">STATUS // UNACCOUNTED FOR</span>
+          <span class="char-tag">AGE // 17</span>
+          <span class="char-tag">ROLE // THE POPULAR CLASSMATE</span>
+          <span class="char-tag">MOTIF // NAVY BERET, UNREAD LETTERS</span>
+        </div>
+        <p class="char-bio">
+          The most admired and popular student at school, known for her poised grace and effortless charm. Beneath her polished composure lies a quiet wariness of local legends, now tested as the fog traps her in the shrine’s dark history.
+        </p>
+        <div class="char-quote">
+          “Please, lower your voices... We must finish the offering and leave before the night deepens.”
+        </div>
+      </div>
+    </div>
+
+    <!-- No. 003: MIU -->
+    <div class="archive-card" id="char-miu">
+      <div class="char-portrait">
+        <img src="miu.png" alt="Miu" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="portrait-placeholder" style="display:none;">
+          [ SPRITE: miu.png ]<br><br>
+          Положите miu.png рядом с characters.html
+        </div>
+      </div>
+      <div>
+        <div class="record-header">BOKYAKU // CHARACTER ARCHIVE — RECORD No. 003</div>
+        <div class="char-name-block">
+          <h2>MIU</h2>
+          <div class="char-kanji">美羽</div>
+          <div class="char-title">THE TOP STUDENT</div>
+        </div>
+        <div class="char-tags">
+          <span class="char-tag">STATUS // UNACCOUNTED FOR</span>
+          <span class="char-tag">AGE // 17</span>
+          <span class="char-tag">ROLE // HIGHEST-SCORING SCHOLAR</span>
+          <span class="char-tag">MOTIF // SHORT DARK BOB, BURGUNDY RIBBON</span>
+        </div>
+        <p class="char-bio">
+          A sharp, top-ranking student known for her intellect and meticulous analytical mind. Methodical and observant, she was the first to recognize the anomalies in the shrine’s historical records. As the creeping mist cuts off the mountain, her logic faces its greatest test against an ancient legend that refuses to be reasoned with.
+        </p>
+        <div class="char-quote">
+          “Every pattern has a cause... even in a place meant to be forgotten.”
+        </div>
+      </div>
+    </div>
+
+    <!-- No. 004: HINA -->
+    <div class="archive-card" id="char-hina">
+      <div class="char-portrait">
+        <img src="hina.png" alt="Hina" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="portrait-placeholder" style="display:none;">
+          [ SPRITE: hina.png ]<br><br>
+          Положите hina.png рядом с characters.html
+        </div>
+      </div>
+      <div>
+        <div class="record-header">BOKYAKU // CHARACTER ARCHIVE — RECORD No. 004</div>
+        <div class="char-name-block">
+          <h2>HINA</h2>
+          <div class="char-kanji">陽菜</div>
+          <div class="char-title">THE ENERGETIC FRIEND</div>
+        </div>
+        <div class="char-tags">
+          <span class="char-tag">STATUS // UNACCOUNTED FOR</span>
+          <span class="char-tag">AGE // 16</span>
+          <span class="char-tag">ROLE // CHEERFUL CLASSMATE</span>
+          <span class="char-tag">MOTIF // LOW PIGTAILS, TRADITIONAL OFFERINGS</span>
+        </div>
+        <p class="char-bio">
+          An energetic, warm-hearted girl who brought life and laughter to the group. Boundless in her optimism and eager for adventure, she looked forward to the evening shrine visit as a fond tradition with friends. But enthusiasm turns to panic when the shadows of the sacred grounds begin to close in.
+        </p>
+        <div class="char-quote">
+          “Don’t worry, guys! It’s just an old legend... right? Let’s get this done!”
+        </div>
+      </div>
+    </div>
+
+    <!-- No. 005: RIN -->
+    <div class="archive-card" id="char-rin">
+      <div class="char-portrait">
+        <img src="rin.png" alt="Rin" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="portrait-placeholder" style="display:none;">
+          [ SPRITE: rin.png ]<br><br>
+          Положите rin.png рядом с characters.html
+        </div>
+      </div>
+      <div>
+        <div class="record-header">BOKYAKU // CHARACTER ARCHIVE — RECORD No. 005</div>
+        <div class="char-name-block">
+          <h2>RIN</h2>
+          <div class="char-kanji">凛</div>
+          <div class="char-title">THE SKEPTIC</div>
+        </div>
+        <div class="char-tags">
+          <span class="char-tag">STATUS // UNACCOUNTED FOR</span>
+          <span class="char-tag">AGE // 17</span>
+          <span class="char-tag">ROLE // DEFIANT CLASSMATE</span>
+          <span class="char-tag">MOTIF // SIDE PONYTAIL, CROSSED ARMS</span>
+        </div>
+        <p class="char-bio">
+          Sharp-tongued, fiercely independent, and blunt, Rin has little patience for ghost stories and old shrine superstitions. Pragmatic and protective of her inner circle, she initially dismissed the ritual as childish nonsense—only to find herself trapped in the foggy labyrinth where skepticism offers no protection.
+        </p>
+        <div class="char-quote">
+          “It’s just an old mountain trail... Why does it feel like we’re going in circles?”
+        </div>
+      </div>
+    </div>
+
+    <!-- No. 006: NORIMIKO -->
+    <div class="archive-card" id="char-norimiko">
+      <div class="char-portrait">
+        <img src="norimiko.png" alt="Norimiko" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="portrait-placeholder" style="display:none;">
+          [ SPRITE: norimiko.png ]<br><br>
+          Положите norimiko.png рядом с characters.html
+        </div>
+      </div>
+      <div>
+        <div class="record-header">BOKYAKU // CHARACTER ARCHIVE — RECORD No. 006</div>
+        <div class="char-name-block">
+          <h2>NORIMIKO</h2>
+          <div class="char-kanji">祝子</div>
+          <div class="char-title">THE CURRENT SHRINE ATTENDANT</div>
+        </div>
+        <div class="char-tags">
+          <span class="char-tag">STATUS // ACTIVE GUARDIAN</span>
+          <span class="char-tag">AGE // UNKNOWN</span>
+          <span class="char-tag">ROLE // SHRINE ATTENDANT</span>
+          <span class="char-tag">MOTIF // LONG BRAID, SAKURA ORNAMENT, CRIMSON HAKAMA</span>
+        </div>
+        <p class="char-bio">
+          The current shrine attendant who watches over the quiet mountain grounds and sacred rituals as mist gathers around the gates. Reserved and knowledgeable, she maintains the shrine’s ancient traditions and observes those who wander onto sacred ground with quiet vigilance, guarding secrets long buried beneath the moss.
+        </p>
+        <div class="char-quote">
+          “The shrine keeps its own quiet order... and only those who respect the boundary return unharmed.”
+        </div>
+      </div>
+    </div>
+
+    <!-- No. 007 (LAST): MIZUKI -->
+    <div class="archive-card" id="char-mizuki">
+      <div class="char-portrait">
+        <img src="mizuki.png" alt="Mizuki" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="portrait-placeholder" style="display:none;">
+          [ SPRITE: mizuki.png ]<br><br>
+          Положите mizuki.png рядом с characters.html
+        </div>
+      </div>
+      <div>
+        <div class="record-header">BOKYAKU // CHARACTER ARCHIVE — RECORD No. 007</div>
+        <div class="char-name-block">
+          <h2>MIZUKI</h2>
+          <div class="char-kanji">水月</div>
+          <div class="char-title">THE UNRESTFUL SHRINE MAIDEN</div>
+        </div>
+        <div class="char-tags">
+          <span class="char-tag">STATUS // UNRESTFUL SPIRIT</span>
+          <span class="char-tag">AGE // FORGOTTEN</span>
+          <span class="char-tag">ROLE // THE SACRIFICED MAIDEN</span>
+          <span class="char-tag">MOTIF // RED SPIDER LILIES, REACHING HANDS, SACRED VOW</span>
+        </div>
+        <p class="char-bio">
+          An ancient, sacrificed shrine maiden whose spirit remains bound to the sacred grounds. When the heavy white fog descends over the mountain, her restless, vengeful form emerges from the darkness. Forever trapped between her forgotten vow and the boundary of the living, she hunts those who disrupt the offering.
+        </p>
+        <div class="char-quote">
+          “The vows were broken... The mist does not forget what was promised.”
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <a href="index.html" class="btn">← Return to Main Page</a>
+      <a href="index.html#socials" class="btn">Follow Soonami Dev</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 SOONAMI DEV (SEMIESHA) — ALL RIGHTS RESERVED. BOKYAKU (忘却)
+  </footer>
+
+  <script>
+    function switchChar(charId, btn) {
+      document.querySelectorAll('.archive-card').forEach(card => card.classList.remove('active'));
+      document.querySelectorAll('.char-tab').forEach(tab => tab.classList.remove('active'));
+      const targetCard = document.getElementById('char-' + charId);
+      if (targetCard) targetCard.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    // Optional URL param support: characters.html?char=mizuki
+    const params = new URLSearchParams(window.location.search);
+    const initialChar = params.get('char');
+    if (initialChar) {
+      const matchingBtn = document.querySelector(`.char-tab[data-char="${initialChar}"]`);
+      if (matchingBtn) switchChar(initialChar, matchingBtn);
+    }
+
+    const petalsContainer = document.getElementById('petals');
+    for (let i = 0; i < 20; i++) {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = (9 + Math.random() * 12) + 's';
+      petal.style.animationDelay = (Math.random() * 10) + 's';
+      petal.style.transform = `scale(${0.6 + Math.random() * 0.7})`;
+      petalsContainer.appendChild(petal);
+    }
+  </script>
+</body>
+</html>
