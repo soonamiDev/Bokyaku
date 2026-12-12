@@ -21,15 +21,8 @@
       --border-ornament: rgba(158, 107, 116, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg-void);
@@ -160,6 +153,12 @@
       50% { text-shadow: 0 0 16px rgba(201, 42, 62, 0.8); opacity: 1; }
     }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+    }
+
     nav ul {
       display: flex;
       list-style: none;
@@ -189,12 +188,33 @@
       transition: width 0.3s ease;
     }
 
-    nav a:hover {
-      color: var(--gold-dust);
+    nav a:hover { color: var(--gold-dust); }
+    nav a:hover::after { width: 100%; }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border-ornament);
+      background: var(--bg-panel);
+      overflow: hidden;
     }
 
-    nav a:hover::after {
-      width: 100%;
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      padding: 0.38rem 0.65rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--crimson);
+      color: var(--gold-dust);
+      font-weight: 700;
     }
 
     .container {
@@ -271,7 +291,7 @@
     .hero-subtitle {
       font-family: 'Space Mono', monospace;
       font-size: 0.85rem;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.22em;
       color: var(--rose-muted);
       margin-top: 1rem;
       text-transform: uppercase;
@@ -297,7 +317,7 @@
     .btn {
       font-family: 'Space Mono', monospace;
       font-size: 0.78rem;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       padding: 0.9rem 1.85rem;
       text-decoration: none;
@@ -459,7 +479,6 @@
       color: var(--rose-muted);
     }
 
-    /* Screenshots Grid */
     .screenshots-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -489,7 +508,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
     }
 
     .shot-frame img {
@@ -499,9 +517,7 @@
       transition: transform 0.5s ease;
     }
 
-    .shot-card:hover .shot-frame img {
-      transform: scale(1.04);
-    }
+    .shot-card:hover .shot-frame img { transform: scale(1.04); }
 
     .shot-placeholder {
       text-align: center;
@@ -528,7 +544,6 @@
       font-size: 0.65rem;
     }
 
-    /* Lightbox Modal for Screenshots */
     .lightbox {
       display: none;
       position: fixed;
@@ -541,9 +556,7 @@
       padding: 1.5rem;
     }
 
-    .lightbox.open {
-      display: flex;
-    }
+    .lightbox.open { display: flex; }
 
     .lightbox-inner {
       max-width: 960px;
@@ -551,7 +564,6 @@
       background: var(--bg-card);
       border: 2px solid var(--border-ornament);
       padding: 1rem;
-      position: relative;
     }
 
     .lightbox-inner img {
@@ -580,10 +592,6 @@
       font-family: 'Space Mono', monospace;
       font-size: 0.72rem;
       cursor: pointer;
-    }
-
-    .lightbox-close:hover {
-      border-color: var(--crimson-bright);
     }
 
     .lore-box {
@@ -797,19 +805,15 @@
       letter-spacing: 0.12em;
     }
 
-    @media (max-width: 900px) {
-      .lore-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 920px) {
+      .lore-grid { grid-template-columns: 1fr; }
       .lore-meta {
         border-left: none;
         border-top: 1px solid var(--border-ornament);
         padding-left: 0;
         padding-top: 1.5rem;
       }
-      nav ul {
-        display: none;
-      }
+      nav ul { display: none; }
     }
   </style>
 </head>
@@ -825,33 +829,39 @@
         <span class="brand-title">BOKYAKU</span>
         <span class="brand-kanji">忘却</span>
       </a>
-      <nav>
-        <ul>
-          <li><a href="#trailer">Trailer</a></li>
-          <li><a href="#screenshots">Screenshots</a></li>
-          <li><a href="#story">Chronicles</a></li>
-          <li><a href="characters.html">Characters</a></li>
-          <li><a href="projects.html">Future Projects</a></li>
-          <li><a href="#socials">Links</a></li>
-        </ul>
-      </nav>
+      <div class="nav-right">
+        <nav>
+          <ul>
+            <li><a href="#trailer" data-i18n="nav_trailer">Trailer</a></li>
+            <li><a href="#screenshots" data-i18n="nav_shots">Screenshots</a></li>
+            <li><a href="#story" data-i18n="nav_story">Chronicles</a></li>
+            <li><a href="characters.html" data-i18n="nav_chars">Characters</a></li>
+            <li><a href="projects.html" data-i18n="nav_projects">Future Projects</a></li>
+            <li><a href="#socials" data-i18n="nav_links">Links</a></li>
+          </ul>
+        </nav>
+        <div class="lang-switch" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang-btn="en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" data-lang-btn="ru" onclick="setLang('ru')">RU</button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <!-- HERO -->
     <section class="hero">
-      <div class="archive-tag">SHRINE CHRONICLES // IN DEVELOPMENT</div>
+      <div class="archive-tag" data-i18n="hero_tag">SHRINE CHRONICLES // IN DEVELOPMENT</div>
       <div class="hero-kanji">忘 却</div>
       <h1>BOKYAKU</h1>
-      <div class="hero-subtitle">A Japanese Folklore Horror Visual Novel</div>
-      <p class="hero-quote">
+      <div class="hero-subtitle" data-i18n="hero_sub">A Japanese Folklore Horror Visual Novel</div>
+      <p class="hero-quote" data-i18n="hero_quote">
         “We only came to the mountain shrine to make an annual offering... When the heavy white mist descended, the boundary between the living and the forgotten vanished.”
       </p>
       <div class="cta-group">
-        <a href="#trailer" class="btn btn-primary">Watch Trailer</a>
-        <a href="characters.html" class="btn btn-secondary">Character Archive</a>
-        <a href="projects.html" class="btn btn-secondary">Future Projects</a>
+        <a href="#trailer" class="btn btn-primary" data-i18n="btn_trailer">Watch Trailer</a>
+        <a href="characters.html" class="btn btn-secondary" data-i18n="btn_chars">Character Archive</a>
+        <a href="projects.html" class="btn btn-secondary" data-i18n="btn_projects">Future Projects</a>
       </div>
     </section>
 
@@ -860,38 +870,34 @@
     <!-- TRAILER -->
     <section id="trailer" class="reveal">
       <div class="section-header">
-        <span>VISUAL TRANSMISSION // TEASER &amp; TRAILER</span>
-        <h2>INTO THE WHITE MIST</h2>
+        <span data-i18n="tr_kicker">VISUAL TRANSMISSION // TEASER &amp; TRAILER</span>
+        <h2 data-i18n="tr_title">INTO THE WHITE MIST</h2>
       </div>
 
       <div class="trailer-frame">
         <div class="video-box">
           <!--
-            КОГДА ВЫЛОЖИТЕ ТРЕЙЛЕР НА YOUTUBE:
-            Замените ВАШ_ID_ВИДЕО на ID ролика и раскомментируйте <iframe>.
-
           <iframe
-            src="https://www.youtube.com/embed/ВАШ_ID_ВИДЕО?rel=0"
+            src="https://www.youtube.com/embed/YOUR_VIDEO_ID?rel=0"
             title="BOKYAKU Official Trailer"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen>
           </iframe>
           -->
-
           <div class="trailer-placeholder">
             <div class="play-seal">▶</div>
-            <h3>OFFICIAL TRAILER — SOON</h3>
-            <p>
-              Teaser &amp; gameplay preview are currently being cut by <strong>semiesha</strong> at <strong>Soonami Dev</strong>.
+            <h3 data-i18n="tr_soon">OFFICIAL TRAILER — SOON</h3>
+            <p data-i18n="tr_desc">
+              Teaser &amp; gameplay preview are currently being cut by semiesha at Soonami Dev.
             </p>
-            <a href="#socials" class="btn btn-secondary" style="padding: 0.65rem 1.4rem; font-size: 0.72rem;">
+            <a href="#socials" class="btn btn-secondary" style="padding: 0.65rem 1.4rem; font-size: 0.72rem;" data-i18n="tr_notify">
               Get notified on socials
             </a>
           </div>
         </div>
 
         <div class="trailer-caption">
-          <span>AUDIO // RECOMMENDED WITH HEADPHONES</span>
+          <span data-i18n="tr_audio">AUDIO // RECOMMENDED WITH HEADPHONES</span>
           <span>STUDIO // SOONAMI DEV</span>
         </div>
       </div>
@@ -902,50 +908,41 @@
     <!-- SCREENSHOTS -->
     <section id="screenshots" class="reveal">
       <div class="section-header">
-        <span>GALLERY // SCENES &amp; ATMOSPHERE</span>
-        <h2>SCREENSHOTS</h2>
+        <span data-i18n="sh_kicker">GALLERY // SCENES &amp; ATMOSPHERE</span>
+        <h2 data-i18n="sh_title">SCREENSHOTS</h2>
       </div>
 
       <div class="screenshots-grid">
         <div class="shot-card" onclick="openLightbox('screen1.png', 'CAPTURE 01 // MOUNTAIN SHRINE MIST')">
           <div class="shot-frame">
             <img src="screen1.png" alt="Screenshot 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="shot-placeholder" style="display:none;">
-              [ SCREENSHOT: screen1.png ]<br><br>
-              Загрузите screen1.png в репозиторий
-            </div>
+            <div class="shot-placeholder" style="display:none;">[ SCREENSHOT: screen1.png ]</div>
           </div>
           <div class="shot-meta">
             <span>CAPTURE 01</span>
-            <span class="tag">Mountain Shrine</span>
+            <span class="tag" data-i18n="sh_1">Mountain Shrine</span>
           </div>
         </div>
 
         <div class="shot-card" onclick="openLightbox('screen2.png', 'CAPTURE 02 // RED SPIDER LILIES')">
           <div class="shot-frame">
             <img src="screen2.png" alt="Screenshot 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="shot-placeholder" style="display:none;">
-              [ SCREENSHOT: screen2.png ]<br><br>
-              Загрузите screen2.png в репозиторий
-            </div>
+            <div class="shot-placeholder" style="display:none;">[ SCREENSHOT: screen2.png ]</div>
           </div>
           <div class="shot-meta">
             <span>CAPTURE 02</span>
-            <span class="tag">Sacred Grounds</span>
+            <span class="tag" data-i18n="sh_2">Sacred Grounds</span>
           </div>
         </div>
 
         <div class="shot-card" onclick="openLightbox('screen3.png', 'CAPTURE 03 // FORGOTTEN VOW')">
           <div class="shot-frame">
             <img src="screen3.png" alt="Screenshot 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="shot-placeholder" style="display:none;">
-              [ SCREENSHOT: screen3.png ]<br><br>
-              Загрузите screen3.png в репозиторий
-            </div>
+            <div class="shot-placeholder" style="display:none;">[ SCREENSHOT: screen3.png ]</div>
           </div>
           <div class="shot-meta">
             <span>CAPTURE 03</span>
-            <span class="tag">Nightfall</span>
+            <span class="tag" data-i18n="sh_3">Nightfall</span>
           </div>
         </div>
       </div>
@@ -956,34 +953,34 @@
     <!-- STORY -->
     <section id="story" class="reveal">
       <div class="section-header">
-        <span>RECORD No. 000 // THE OFFERING</span>
-        <h2>THE FORGOTTEN VOW</h2>
+        <span data-i18n="st_kicker">RECORD No. 000 // THE OFFERING</span>
+        <h2 data-i18n="st_title">THE FORGOTTEN VOW</h2>
       </div>
       <div class="lore-box">
         <div class="lore-grid">
           <div class="lore-text">
-            <p>
+            <p data-i18n="st_p1">
               High in the mist-shrouded mountains stands an ancient shrine where villagers have made offerings for generations. What was meant to be an ordinary ritual for a group of Japanese schoolgirls turns into a nightmare when a creeping white fog severs them from the world below.
             </p>
-            <p>
-              Separated from her friends and trapped on the sacred grounds, <strong>Yui</strong> must uncover the dark truth behind a broken vow—and survive the wrath of an unrestful shrine maiden who never forgot what was promised.
+            <p data-i18n="st_p2">
+              Separated from her friends and trapped on the sacred grounds, Yui must uncover the dark truth behind a broken vow—and survive the wrath of an unrestful shrine maiden who never forgot what was promised.
             </p>
           </div>
           <div class="lore-meta">
             <div class="meta-item">
-              <div class="meta-label">GENRE</div>
-              <div class="meta-value">Folklore Horror Visual Novel</div>
+              <div class="meta-label" data-i18n="meta_genre_l">GENRE</div>
+              <div class="meta-value" data-i18n="meta_genre_v">Folklore Horror Visual Novel</div>
             </div>
             <div class="meta-item">
-              <div class="meta-label">DEVELOPER</div>
+              <div class="meta-label" data-i18n="meta_dev_l">DEVELOPER</div>
               <div class="meta-value">Soonami Dev (semiesha)</div>
             </div>
             <div class="meta-item">
-              <div class="meta-label">STATUS</div>
-              <div class="meta-value">In Active Production</div>
+              <div class="meta-label" data-i18n="meta_stat_l">STATUS</div>
+              <div class="meta-value" data-i18n="meta_stat_v">In Active Production</div>
             </div>
             <div class="meta-item">
-              <div class="meta-label">PLATFORMS</div>
+              <div class="meta-label" data-i18n="meta_plat_l">PLATFORMS</div>
               <div class="meta-value">PC (Windows / macOS)</div>
             </div>
           </div>
@@ -993,29 +990,29 @@
 
     <div class="divider reveal">❖ ✿ ❖</div>
 
-    <!-- PAGES TRANSITIONS: CHARACTERS & FUTURE PROJECTS -->
+    <!-- PAGES TRANSITIONS -->
     <section class="reveal">
       <div class="two-col-banners">
         <div class="banner-card">
           <div>
             <div class="archive-tag" style="margin-bottom: 0.9rem;">RECORDS No. 001 – 007</div>
-            <h3>CHARACTER ARCHIVE</h3>
-            <p style="margin-top: 0.7rem;">
+            <h3 data-i18n="ban_char_t">CHARACTER ARCHIVE</h3>
+            <p style="margin-top: 0.7rem;" data-i18n="ban_char_p">
               Full dossiers, motifs, and quotes of Yui, Shiori, Miu, Hina, Rin, Norimiko, and Mizuki.
             </p>
           </div>
-          <a href="characters.html" class="btn btn-secondary">Open Archive</a>
+          <a href="characters.html" class="btn btn-secondary" data-i18n="ban_char_b">Open Archive</a>
         </div>
 
         <div class="banner-card">
           <div>
             <div class="archive-tag" style="margin-bottom: 0.9rem;">SOONAMI DEV ROADMAP</div>
-            <h3>FUTURE PROJECTS</h3>
-            <p style="margin-top: 0.7rem;">
-              Early glimpses of what comes next after Bokyaku: <em>Moonlight Brews</em> and the <em>Chloe Reed</em> detective series.
+            <h3 data-i18n="ban_proj_t">FUTURE PROJECTS</h3>
+            <p style="margin-top: 0.7rem;" data-i18n="ban_proj_p">
+              Early glimpses of what comes next after Bokyaku: Moonlight Brews and the Chloe Reed detective series.
             </p>
           </div>
-          <a href="projects.html" class="btn btn-primary">Explore Future Projects</a>
+          <a href="projects.html" class="btn btn-primary" data-i18n="ban_proj_b">Explore Future Projects</a>
         </div>
       </div>
     </section>
@@ -1025,24 +1022,24 @@
     <!-- FEATURES -->
     <section id="features" class="reveal">
       <div class="section-header">
-        <span>SYSTEM // GAMEPLAY</span>
-        <h2>WHAT AWAITS IN THE MIST</h2>
+        <span data-i18n="ft_kicker">SYSTEM // GAMEPLAY</span>
+        <h2 data-i18n="ft_title">WHAT AWAITS IN THE MIST</h2>
       </div>
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-num">01 // ATMOSPHERE</div>
-          <h3>Japanese Folklore Horror</h3>
-          <p>Inspired by Shinto shrine rituals, cursed mountain legends, and the ominous symbolism of red spider lilies.</p>
+          <h3 data-i18n="ft_1_t">Japanese Folklore Horror</h3>
+          <p data-i18n="ft_1_p">Inspired by Shinto shrine rituals, cursed mountain legends, and the ominous symbolism of red spider lilies.</p>
         </div>
         <div class="feature-card">
           <div class="feature-num">02 // CHOICES</div>
-          <h3>Branching Fates</h3>
-          <p>Every decision in the fog shapes the trust between the girls and determines who survives the night.</p>
+          <h3 data-i18n="ft_2_t">Branching Fates</h3>
+          <p data-i18n="ft_2_p">Every decision in the fog shapes the trust between the girls and determines who survives the night.</p>
         </div>
         <div class="feature-card">
           <div class="feature-num">03 // ARCHIVES</div>
-          <h3>Shrine Chronicles</h3>
-          <p>Collect lost records, ritual talismans, and character files to piece together the truth behind the sacrifice.</p>
+          <h3 data-i18n="ft_3_t">Shrine Chronicles</h3>
+          <p data-i18n="ft_3_p">Collect lost records, ritual talismans, and character files to piece together the truth behind the sacrifice.</p>
         </div>
       </div>
     </section>
@@ -1062,8 +1059,8 @@
   <!-- FOOTER / SOCIALS -->
   <footer id="socials" class="reveal">
     <div class="studio-badge">SOONAMI DEV // SOLO INDIE STUDIO</div>
-    <p class="studio-note">
-      Crafted with passion and sleepless nights by <strong>semiesha</strong>. Follow <em>Bokyaku</em> and upcoming Soonami Dev titles for devlogs and updates.
+    <p class="studio-note" data-i18n="foot_note">
+      Crafted with passion and sleepless nights by semiesha. Follow Bokyaku and upcoming Soonami Dev titles for devlogs and updates.
     </p>
 
     <div class="socials-grid">
@@ -1099,6 +1096,126 @@
   </footer>
 
   <script>
+    const translations = {
+      en: {
+        nav_trailer: "Trailer",
+        nav_shots: "Screenshots",
+        nav_story: "Chronicles",
+        nav_chars: "Characters",
+        nav_projects: "Future Projects",
+        nav_links: "Links",
+        hero_tag: "SHRINE CHRONICLES // IN DEVELOPMENT",
+        hero_sub: "A Japanese Folklore Horror Visual Novel",
+        hero_quote: "“We only came to the mountain shrine to make an annual offering... When the heavy white mist descended, the boundary between the living and the forgotten vanished.”",
+        btn_trailer: "Watch Trailer",
+        btn_chars: "Character Archive",
+        btn_projects: "Future Projects",
+        tr_kicker: "VISUAL TRANSMISSION // TEASER & TRAILER",
+        tr_title: "INTO THE WHITE MIST",
+        tr_soon: "OFFICIAL TRAILER — SOON",
+        tr_desc: "Teaser & gameplay preview are currently being cut by semiesha at Soonami Dev.",
+        tr_notify: "Get notified on socials",
+        tr_audio: "AUDIO // RECOMMENDED WITH HEADPHONES",
+        sh_kicker: "GALLERY // SCENES & ATMOSPHERE",
+        sh_title: "SCREENSHOTS",
+        sh_1: "Mountain Shrine",
+        sh_2: "Sacred Grounds",
+        sh_3: "Nightfall",
+        st_kicker: "RECORD No. 000 // THE OFFERING",
+        st_title: "THE FORGOTTEN VOW",
+        st_p1: "High in the mist-shrouded mountains stands an ancient shrine where villagers have made offerings for generations. What was meant to be an ordinary ritual for a group of Japanese schoolgirls turns into a nightmare when a creeping white fog severs them from the world below.",
+        st_p2: "Separated from her friends and trapped on the sacred grounds, Yui must uncover the dark truth behind a broken vow—and survive the wrath of an unrestful shrine maiden who never forgot what was promised.",
+        meta_genre_l: "GENRE",
+        meta_genre_v: "Folklore Horror Visual Novel",
+        meta_dev_l: "DEVELOPER",
+        meta_stat_l: "STATUS",
+        meta_stat_v: "In Active Production",
+        meta_plat_l: "PLATFORMS",
+        ban_char_t: "CHARACTER ARCHIVE",
+        ban_char_p: "Full dossiers, motifs, and quotes of Yui, Shiori, Miu, Hina, Rin, Norimiko, and Mizuki.",
+        ban_char_b: "Open Archive",
+        ban_proj_t: "FUTURE PROJECTS",
+        ban_proj_p: "Early glimpses of what comes next after Bokyaku: Moonlight Brews and the Chloe Reed detective series.",
+        ban_proj_b: "Explore Future Projects",
+        ft_kicker: "SYSTEM // GAMEPLAY",
+        ft_title: "WHAT AWAITS IN THE MIST",
+        ft_1_t: "Japanese Folklore Horror",
+        ft_1_p: "Inspired by Shinto shrine rituals, cursed mountain legends, and the ominous symbolism of red spider lilies.",
+        ft_2_t: "Branching Fates",
+        ft_2_p: "Every decision in the fog shapes the trust between the girls and determines who survives the night.",
+        ft_3_t: "Shrine Chronicles",
+        ft_3_p: "Collect lost records, ritual talismans, and character files to piece together the truth behind the sacrifice.",
+        foot_note: "Crafted with passion and sleepless nights by semiesha. Follow Bokyaku and upcoming Soonami Dev titles for devlogs and updates."
+      },
+      ru: {
+        nav_trailer: "Трейлер",
+        nav_shots: "Скриншоты",
+        nav_story: "Хроники",
+        nav_chars: "Персонажи",
+        nav_projects: "Будущие игры",
+        nav_links: "Ссылки",
+        hero_tag: "ХРОНИКИ СВЯТИЛИЩА // В РАЗРАБОТКЕ",
+        hero_sub: "Визуальная новелла в жанре японского фольклорного хоррора",
+        hero_quote: "«Мы пришли в горное святилище лишь ради ежегодного подношения... Но когда спустился густой белый туман, грань между живыми и забытыми исчезла».",
+        btn_trailer: "Смотреть трейлер",
+        btn_chars: "Архив персонажей",
+        btn_projects: "Будущие проекты",
+        tr_kicker: "ВИДЕОЗАПИСЬ // ТИЗЕР И ТРЕЙЛЕР",
+        tr_title: "В БЕЛОМ ТУМАНЕ",
+        tr_soon: "ОФИЦИАЛЬНЫЙ ТРЕЙЛЕР — СКОРО",
+        tr_desc: "Тизер и геймплейный превью-ролик прямо сейчас монтируются semiesha в студии Soonami Dev.",
+        tr_notify: "Следить в соцсетях",
+        tr_audio: "ЗВУК // РЕКОМЕНДУЕТСЯ ИГРАТЬ В НАУШНИКАХ",
+        sh_kicker: "ГАЛЕРЕЯ // СЦЕНЫ И АТМОСФЕРА",
+        sh_title: "СКРИНШОТЫ",
+        sh_1: "Горное святилище",
+        sh_2: "Священная земля",
+        sh_3: "Наступление ночи",
+        st_kicker: "ЗАПИСЬ № 000 // ПОДНОШЕНИЕ",
+        st_title: "ЗАБЫТАЯ КЛЯТВА",
+        st_p1: "Высоко в окутанных туманом горах стоит древнее святилище, куда жители веками приносили подношения. То, что должно было стать обычным ритуалом для компании японских школьниц, оборачивается кошмаром, когда густой белый туман отрезает их от остального мира.",
+        st_p2: "Разлучённая с подругами и запертая на священной земле, Юи должна раскрыть мрачную правду о нарушенной клятве — и пережить гнев неупокоенной жрицы, которая не забыла то, что было обещано.",
+        meta_genre_l: "ЖАНР",
+        meta_genre_v: "Фольклорный хоррор / Визуальная новелла",
+        meta_dev_l: "РАЗРАБОТЧИК",
+        meta_stat_l: "СТАТУС",
+        meta_stat_v: "В активной разработке",
+        meta_plat_l: "ПЛАТФОРМЫ",
+        ban_char_t: "АРХИВ ПЕРСОНАЖЕЙ",
+        ban_char_p: "Полные досье, мотивы и цитаты Юи, Сиори, Миу, Хины, Рин, Норимико и Мизуки.",
+        ban_char_b: "Открыть архив",
+        ban_proj_t: "БУДУЩИЕ ПРОЕКТЫ",
+        ban_proj_p: "Ранний взгляд на следующие игры после Bokyaku: Moonlight Brews и детективную серию о Хлое Рид.",
+        ban_proj_b: "Смотреть будущие игры",
+        ft_kicker: "СИСТЕМА // ГЕЙМПЛЕЙ",
+        ft_title: "ЧТО ЖДЁТ В ТУМАНЕ",
+        ft_1_t: "Японский фольклорный хоррор",
+        ft_1_p: "Вдохновлено синтоистскими ритуалами, проклятыми горными легендами и символикой красных паучьих лилий.",
+        ft_2_t: "Ветвящиеся судьбы",
+        ft_2_p: "Каждое решение в тумане влияет на доверие между девушками и определяет, кто переживёт эту ночь.",
+        ft_3_t: "Хроники святилища",
+        ft_3_p: "Собирайте утерянные записи, ритуальные талисманы и досье, чтобы сложить правду о жертвоприношении.",
+        foot_note: "Создаётся с душой и бессонными ночами разработчиком semiesha. Подписывайтесь, чтобы следить за дневниками разработки Bokyaku и новых игр Soonami Dev."
+      }
+    };
+
+    function setLang(lang) {
+      localStorage.setItem('soonami_lang', lang);
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.langBtn === lang);
+      });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+    }
+
+    const savedLang = localStorage.getItem('soonami_lang') || 'en';
+    setLang(savedLang);
+
     const petalsContainer = document.getElementById('petals');
     for (let i = 0; i < 20; i++) {
       const petal = document.createElement('div');
