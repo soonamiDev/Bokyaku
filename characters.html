@@ -21,11 +21,7 @@
       --border-ornament: rgba(158, 107, 116, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg-void);
@@ -116,6 +112,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -139,22 +136,54 @@
       color: var(--crimson-bright);
     }
 
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
     .back-link {
       font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--gold-dust);
       text-decoration: none;
       border: 1px solid var(--border-ornament);
       background: var(--bg-panel);
-      padding: 0.5rem 1rem;
+      padding: 0.45rem 0.9rem;
       transition: all 0.25s ease;
     }
 
     .back-link:hover {
       border-color: var(--crimson-bright);
       background: rgba(142, 28, 43, 0.25);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border-ornament);
+      background: var(--bg-panel);
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      padding: 0.42rem 0.65rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--crimson);
+      color: var(--gold-dust);
+      font-weight: 700;
     }
 
     .container {
@@ -257,9 +286,7 @@
       transition: transform 0.6s ease;
     }
 
-    .archive-card:hover .char-portrait img {
-      transform: scale(1.03);
-    }
+    .archive-card:hover .char-portrait img { transform: scale(1.03); }
 
     .portrait-placeholder {
       text-align: center;
@@ -384,9 +411,7 @@
     }
 
     @media (max-width: 860px) {
-      .archive-card.active {
-        grid-template-columns: 1fr;
-      }
+      .archive-card.active { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -402,14 +427,21 @@
         <span class="brand-title">BOKYAKU</span>
         <span class="brand-kanji">忘却</span>
       </a>
-      <a href="index.html" class="back-link">← Back to Main Page</a>
+      <div class="nav-actions">
+        <a href="index.html" class="back-link" data-i18n="nav_back">← Main Page</a>
+        <a href="projects.html" class="back-link" data-i18n="nav_proj">Future Projects</a>
+        <div class="lang-switch" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang-btn="en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" data-lang-btn="ru" onclick="setLang('ru')">RU</button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <div class="page-header">
       <span>BOKYAKU // CHARACTER ARCHIVE</span>
-      <h1>SHRINE CHRONICLES</h1>
+      <h1 data-i18n="page_title">SHRINE CHRONICLES</h1>
     </div>
 
     <div class="char-tabs">
@@ -426,28 +458,25 @@
     <div class="archive-card active" id="char-yui">
       <div class="char-portrait">
         <img src="yui.png" alt="Yui" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <div class="portrait-placeholder" style="display:none;">
-          [ SPRITE: yui.png ]<br><br>
-          Положите yui.png рядом с characters.html
-        </div>
+        <div class="portrait-placeholder" style="display:none;">[ SPRITE: yui.png ]</div>
       </div>
       <div>
         <div class="record-header">BOKYAKU // CHARACTER ARCHIVE — RECORD No. 001</div>
         <div class="char-name-block">
           <h2>YUI</h2>
           <div class="char-kanji">忘却</div>
-          <div class="char-title">THE PROTAGONIST</div>
+          <div class="char-title" data-i18n="yui_title">THE PROTAGONIST</div>
         </div>
         <div class="char-tags">
-          <span class="char-tag">STATUS // UNACCOUNTED FOR</span>
-          <span class="char-tag">AGE // 17</span>
-          <span class="char-tag">ROLE // OLDER SISTER</span>
-          <span class="char-tag">MOTIF // CROSS HAIRPIN, FORGOTTEN OFFERING</span>
+          <span class="char-tag" data-i18n="yui_t1">STATUS // UNACCOUNTED FOR</span>
+          <span class="char-tag" data-i18n="yui_t2">AGE // 17</span>
+          <span class="char-tag" data-i18n="yui_t3">ROLE // OLDER SISTER</span>
+          <span class="char-tag" data-i18n="yui_t4">MOTIF // CROSS HAIRPIN, FORGOTTEN OFFERING</span>
         </div>
-        <p class="char-bio">
+        <p class="char-bio" data-i18n="yui_bio">
           A responsible teenager who brought her friends to the mountain shrine for an annual offering. Separated by the creeping white mist, she must navigate the boundary between life and shadows to find those she lost.
         </p>
-        <div class="char-quote">
+        <div class="char-quote" data-i18n="yui_q">
           “We only came to make an offering... Why can’t I hear anyone’s voice?”
         </div>
       </div>
@@ -457,28 +486,25 @@
     <div class="archive-card" id="char-shiori">
       <div class="char-portrait">
         <img src="shiori.png" alt="Shiori" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <div class="portrait-placeholder" style="display:none;">
-          [ SPRITE: shiori.png ]<br><br>
-          Положите shiori.png рядом с characters.html
-        </div>
+        <div class="portrait-placeholder" style="display:none;">[ SPRITE: shiori.png ]</div>
       </div>
       <div>
         <div class="record-header">BOKYAKU // CHARACTER ARCHIVE — RECORD No. 002</div>
         <div class="char-name-block">
           <h2>SHIORI</h2>
           <div class="char-kanji">栞</div>
-          <div class="char-title">THE MOST POPULAR GIRL</div>
+          <div class="char-title" data-i18n="shi_title">THE MOST POPULAR GIRL</div>
         </div>
         <div class="char-tags">
-          <span class="char-tag">STATUS // UNACCOUNTED FOR</span>
-          <span class="char-tag">AGE // 17</span>
-          <span class="char-tag">ROLE // THE POPULAR CLASSMATE</span>
-          <span class="char-tag">MOTIF // NAVY BERET, UNREAD LETTERS</span>
+          <span class="char-tag" data-i18n="shi_t1">STATUS // UNACCOUNTED FOR</span>
+          <span class="char-tag" data-i18n="shi_t2">AGE // 17</span>
+          <span class="char-tag" data-i18n="shi_t3">ROLE // THE POPULAR CLASSMATE</span>
+          <span class="char-tag" data-i18n="shi_t4">MOTIF // NAVY BERET, UNREAD LETTERS</span>
         </div>
-        <p class="char-bio">
+        <p class="char-bio" data-i18n="shi_bio">
           The most admired and popular student at school, known for her poised grace and effortless charm. Beneath her polished composure lies a quiet wariness of local legends, now tested as the fog traps her in the shrine’s dark history.
         </p>
-        <div class="char-quote">
+        <div class="char-quote" data-i18n="shi_q">
           “Please, lower your voices... We must finish the offering and leave before the night deepens.”
         </div>
       </div>
@@ -488,28 +514,25 @@
     <div class="archive-card" id="char-miu">
       <div class="char-portrait">
         <img src="miu.png" alt="Miu" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <div class="portrait-placeholder" style="display:none;">
-          [ SPRITE: miu.png ]<br><br>
-          Положите miu.png рядом с characters.html
-        </div>
+        <div class="portrait-placeholder" style="display:none;">[ SPRITE: miu.png ]</div>
       </div>
       <div>
         <div class="record-header">BOKYAKU // CHARACTER ARCHIVE — RECORD No. 003</div>
         <div class="char-name-block">
           <h2>MIU</h2>
           <div class="char-kanji">美羽</div>
-          <div class="char-title">THE TOP STUDENT</div>
+          <div class="char-title" data-i18n="miu_title">THE TOP STUDENT</div>
         </div>
         <div class="char-tags">
-          <span class="char-tag">STATUS // UNACCOUNTED FOR</span>
-          <span class="char-tag">AGE // 17</span>
-          <span class="char-tag">ROLE // HIGHEST-SCORING SCHOLAR</span>
-          <span class="char-tag">MOTIF // SHORT DARK BOB, BURGUNDY RIBBON</span>
+          <span class="char-tag" data-i18n="miu_t1">STATUS // UNACCOUNTED FOR</span>
+          <span class="char-tag" data-i18n="miu_t2">AGE // 17</span>
+          <span class="char-tag" data-i18n="miu_t3">ROLE // HIGHEST-SCORING SCHOLAR</span>
+          <span class="char-tag" data-i18n="miu_t4">MOTIF // SHORT DARK BOB, BURGUNDY RIBBON</span>
         </div>
-        <p class="char-bio">
+        <p class="char-bio" data-i18n="miu_bio">
           A sharp, top-ranking student known for her intellect and meticulous analytical mind. Methodical and observant, she was the first to recognize the anomalies in the shrine’s historical records. As the creeping mist cuts off the mountain, her logic faces its greatest test against an ancient legend that refuses to be reasoned with.
         </p>
-        <div class="char-quote">
+        <div class="char-quote" data-i18n="miu_q">
           “Every pattern has a cause... even in a place meant to be forgotten.”
         </div>
       </div>
@@ -519,28 +542,25 @@
     <div class="archive-card" id="char-hina">
       <div class="char-portrait">
         <img src="hina.png" alt="Hina" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <div class="portrait-placeholder" style="display:none;">
-          [ SPRITE: hina.png ]<br><br>
-          Положите hina.png рядом с characters.html
-        </div>
+        <div class="portrait-placeholder" style="display:none;">[ SPRITE: hina.png ]</div>
       </div>
       <div>
         <div class="record-header">BOKYAKU // CHARACTER ARCHIVE — RECORD No. 004</div>
         <div class="char-name-block">
           <h2>HINA</h2>
           <div class="char-kanji">陽菜</div>
-          <div class="char-title">THE ENERGETIC FRIEND</div>
+          <div class="char-title" data-i18n="hin_title">THE ENERGETIC FRIEND</div>
         </div>
         <div class="char-tags">
-          <span class="char-tag">STATUS // UNACCOUNTED FOR</span>
-          <span class="char-tag">AGE // 16</span>
-          <span class="char-tag">ROLE // CHEERFUL CLASSMATE</span>
-          <span class="char-tag">MOTIF // LOW PIGTAILS, TRADITIONAL OFFERINGS</span>
+          <span class="char-tag" data-i18n="hin_t1">STATUS // UNACCOUNTED FOR</span>
+          <span class="char-tag" data-i18n="hin_t2">AGE // 16</span>
+          <span class="char-tag" data-i18n="hin_t3">ROLE // CHEERFUL CLASSMATE</span>
+          <span class="char-tag" data-i18n="hin_t4">MOTIF // LOW PIGTAILS, TRADITIONAL OFFERINGS</span>
         </div>
-        <p class="char-bio">
+        <p class="char-bio" data-i18n="hin_bio">
           An energetic, warm-hearted girl who brought life and laughter to the group. Boundless in her optimism and eager for adventure, she looked forward to the evening shrine visit as a fond tradition with friends. But enthusiasm turns to panic when the shadows of the sacred grounds begin to close in.
         </p>
-        <div class="char-quote">
+        <div class="char-quote" data-i18n="hin_q">
           “Don’t worry, guys! It’s just an old legend... right? Let’s get this done!”
         </div>
       </div>
@@ -550,28 +570,25 @@
     <div class="archive-card" id="char-rin">
       <div class="char-portrait">
         <img src="rin.png" alt="Rin" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <div class="portrait-placeholder" style="display:none;">
-          [ SPRITE: rin.png ]<br><br>
-          Положите rin.png рядом с characters.html
-        </div>
+        <div class="portrait-placeholder" style="display:none;">[ SPRITE: rin.png ]</div>
       </div>
       <div>
         <div class="record-header">BOKYAKU // CHARACTER ARCHIVE — RECORD No. 005</div>
         <div class="char-name-block">
           <h2>RIN</h2>
           <div class="char-kanji">凛</div>
-          <div class="char-title">THE SKEPTIC</div>
+          <div class="char-title" data-i18n="rin_title">THE SKEPTIC</div>
         </div>
         <div class="char-tags">
-          <span class="char-tag">STATUS // UNACCOUNTED FOR</span>
-          <span class="char-tag">AGE // 17</span>
-          <span class="char-tag">ROLE // DEFIANT CLASSMATE</span>
-          <span class="char-tag">MOTIF // SIDE PONYTAIL, CROSSED ARMS</span>
+          <span class="char-tag" data-i18n="rin_t1">STATUS // UNACCOUNTED FOR</span>
+          <span class="char-tag" data-i18n="rin_t2">AGE // 17</span>
+          <span class="char-tag" data-i18n="rin_t3">ROLE // DEFIANT CLASSMATE</span>
+          <span class="char-tag" data-i18n="rin_t4">MOTIF // SIDE PONYTAIL, CROSSED ARMS</span>
         </div>
-        <p class="char-bio">
+        <p class="char-bio" data-i18n="rin_bio">
           Sharp-tongued, fiercely independent, and blunt, Rin has little patience for ghost stories and old shrine superstitions. Pragmatic and protective of her inner circle, she initially dismissed the ritual as childish nonsense—only to find herself trapped in the foggy labyrinth where skepticism offers no protection.
         </p>
-        <div class="char-quote">
+        <div class="char-quote" data-i18n="rin_q">
           “It’s just an old mountain trail... Why does it feel like we’re going in circles?”
         </div>
       </div>
@@ -581,28 +598,25 @@
     <div class="archive-card" id="char-norimiko">
       <div class="char-portrait">
         <img src="norimiko.png" alt="Norimiko" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <div class="portrait-placeholder" style="display:none;">
-          [ SPRITE: norimiko.png ]<br><br>
-          Положите norimiko.png рядом с characters.html
-        </div>
+        <div class="portrait-placeholder" style="display:none;">[ SPRITE: norimiko.png ]</div>
       </div>
       <div>
         <div class="record-header">BOKYAKU // CHARACTER ARCHIVE — RECORD No. 006</div>
         <div class="char-name-block">
           <h2>NORIMIKO</h2>
           <div class="char-kanji">祝子</div>
-          <div class="char-title">THE CURRENT SHRINE ATTENDANT</div>
+          <div class="char-title" data-i18n="nor_title">THE CURRENT SHRINE ATTENDANT</div>
         </div>
         <div class="char-tags">
-          <span class="char-tag">STATUS // ACTIVE GUARDIAN</span>
-          <span class="char-tag">AGE // UNKNOWN</span>
-          <span class="char-tag">ROLE // SHRINE ATTENDANT</span>
-          <span class="char-tag">MOTIF // LONG BRAID, SAKURA ORNAMENT, CRIMSON HAKAMA</span>
+          <span class="char-tag" data-i18n="nor_t1">STATUS // ACTIVE GUARDIAN</span>
+          <span class="char-tag" data-i18n="nor_t2">AGE // UNKNOWN</span>
+          <span class="char-tag" data-i18n="nor_t3">ROLE // SHRINE ATTENDANT</span>
+          <span class="char-tag" data-i18n="nor_t4">MOTIF // LONG BRAID, SAKURA ORNAMENT, CRIMSON HAKAMA</span>
         </div>
-        <p class="char-bio">
+        <p class="char-bio" data-i18n="nor_bio">
           The current shrine attendant who watches over the quiet mountain grounds and sacred rituals as mist gathers around the gates. Reserved and knowledgeable, she maintains the shrine’s ancient traditions and observes those who wander onto sacred ground with quiet vigilance, guarding secrets long buried beneath the moss.
         </p>
-        <div class="char-quote">
+        <div class="char-quote" data-i18n="nor_q">
           “The shrine keeps its own quiet order... and only those who respect the boundary return unharmed.”
         </div>
       </div>
@@ -612,36 +626,33 @@
     <div class="archive-card" id="char-mizuki">
       <div class="char-portrait">
         <img src="mizuki.png" alt="Mizuki" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <div class="portrait-placeholder" style="display:none;">
-          [ SPRITE: mizuki.png ]<br><br>
-          Положите mizuki.png рядом с characters.html
-        </div>
+        <div class="portrait-placeholder" style="display:none;">[ SPRITE: mizuki.png ]</div>
       </div>
       <div>
         <div class="record-header">BOKYAKU // CHARACTER ARCHIVE — RECORD No. 007</div>
         <div class="char-name-block">
           <h2>MIZUKI</h2>
           <div class="char-kanji">水月</div>
-          <div class="char-title">THE UNRESTFUL SHRINE MAIDEN</div>
+          <div class="char-title" data-i18n="miz_title">THE UNRESTFUL SHRINE MAIDEN</div>
         </div>
         <div class="char-tags">
-          <span class="char-tag">STATUS // UNRESTFUL SPIRIT</span>
-          <span class="char-tag">AGE // FORGOTTEN</span>
-          <span class="char-tag">ROLE // THE SACRIFICED MAIDEN</span>
-          <span class="char-tag">MOTIF // RED SPIDER LILIES, REACHING HANDS, SACRED VOW</span>
+          <span class="char-tag" data-i18n="miz_t1">STATUS // UNRESTFUL SPIRIT</span>
+          <span class="char-tag" data-i18n="miz_t2">AGE // FORGOTTEN</span>
+          <span class="char-tag" data-i18n="miz_t3">ROLE // THE SACRIFICED MAIDEN</span>
+          <span class="char-tag" data-i18n="miz_t4">MOTIF // RED SPIDER LILIES, REACHING HANDS, SACRED VOW</span>
         </div>
-        <p class="char-bio">
+        <p class="char-bio" data-i18n="miz_bio">
           An ancient, sacrificed shrine maiden whose spirit remains bound to the sacred grounds. When the heavy white fog descends over the mountain, her restless, vengeful form emerges from the darkness. Forever trapped between her forgotten vow and the boundary of the living, she hunts those who disrupt the offering.
         </p>
-        <div class="char-quote">
+        <div class="char-quote" data-i18n="miz_q">
           “The vows were broken... The mist does not forget what was promised.”
         </div>
       </div>
     </div>
 
     <div class="bottom-nav">
-      <a href="index.html" class="btn">← Return to Main Page</a>
-      <a href="index.html#socials" class="btn">Follow Soonami Dev</a>
+      <a href="index.html" class="btn" data-i18n="btn_main">← Return to Main Page</a>
+      <a href="projects.html" class="btn" data-i18n="nav_proj">Future Projects</a>
     </div>
   </main>
 
@@ -650,6 +661,136 @@
   </footer>
 
   <script>
+    const translations = {
+      en: {
+        nav_back: "← Main Page",
+        nav_proj: "Future Projects",
+        page_title: "SHRINE CHRONICLES",
+        btn_main: "← Return to Main Page",
+        yui_title: "THE PROTAGONIST",
+        yui_t1: "STATUS // UNACCOUNTED FOR",
+        yui_t2: "AGE // 17",
+        yui_t3: "ROLE // OLDER SISTER",
+        yui_t4: "MOTIF // CROSS HAIRPIN, FORGOTTEN OFFERING",
+        yui_bio: "A responsible teenager who brought her friends to the mountain shrine for an annual offering. Separated by the creeping white mist, she must navigate the boundary between life and shadows to find those she lost.",
+        yui_q: "“We only came to make an offering... Why can’t I hear anyone’s voice?”",
+        shi_title: "THE MOST POPULAR GIRL",
+        shi_t1: "STATUS // UNACCOUNTED FOR",
+        shi_t2: "AGE // 17",
+        shi_t3: "ROLE // THE POPULAR CLASSMATE",
+        shi_t4: "MOTIF // NAVY BERET, UNREAD LETTERS",
+        shi_bio: "The most admired and popular student at school, known for her poised grace and effortless charm. Beneath her polished composure lies a quiet wariness of local legends, now tested as the fog traps her in the shrine’s dark history.",
+        shi_q: "“Please, lower your voices... We must finish the offering and leave before the night deepens.”",
+        miu_title: "THE TOP STUDENT",
+        miu_t1: "STATUS // UNACCOUNTED FOR",
+        miu_t2: "AGE // 17",
+        miu_t3: "ROLE // HIGHEST-SCORING SCHOLAR",
+        miu_t4: "MOTIF // SHORT DARK BOB, BURGUNDY RIBBON",
+        miu_bio: "A sharp, top-ranking student known for her intellect and meticulous analytical mind. Methodical and observant, she was the first to recognize the anomalies in the shrine’s historical records. As the creeping mist cuts off the mountain, her logic faces its greatest test against an ancient legend that refuses to be reasoned with.",
+        miu_q: "“Every pattern has a cause... even in a place meant to be forgotten.”",
+        hin_title: "THE ENERGETIC FRIEND",
+        hin_t1: "STATUS // UNACCOUNTED FOR",
+        hin_t2: "AGE // 16",
+        hin_t3: "ROLE // CHEERFUL CLASSMATE",
+        hin_t4: "MOTIF // LOW PIGTAILS, TRADITIONAL OFFERINGS",
+        hin_bio: "An energetic, warm-hearted girl who brought life and laughter to the group. Boundless in her optimism and eager for adventure, she looked forward to the evening shrine visit as a fond tradition with friends. But enthusiasm turns to panic when the shadows of the sacred grounds begin to close in.",
+        hin_q: "“Don’t worry, guys! It’s just an old legend... right? Let’s get this done!”",
+        rin_title: "THE SKEPTIC",
+        rin_t1: "STATUS // UNACCOUNTED FOR",
+        rin_t2: "AGE // 17",
+        rin_t3: "ROLE // DEFIANT CLASSMATE",
+        rin_t4: "MOTIF // SIDE PONYTAIL, CROSSED ARMS",
+        rin_bio: "Sharp-tongued, fiercely independent, and blunt, Rin has little patience for ghost stories and old shrine superstitions. Pragmatic and protective of her inner circle, she initially dismissed the ritual as childish nonsense—only to find herself trapped in the foggy labyrinth where skepticism offers no protection.",
+        rin_q: "“It’s just an old mountain trail... Why does it feel like we’re going in circles?”",
+        nor_title: "THE CURRENT SHRINE ATTENDANT",
+        nor_t1: "STATUS // ACTIVE GUARDIAN",
+        nor_t2: "AGE // UNKNOWN",
+        nor_t3: "ROLE // SHRINE ATTENDANT",
+        nor_t4: "MOTIF // LONG BRAID, SAKURA ORNAMENT, CRIMSON HAKAMA",
+        nor_bio: "The current shrine attendant who watches over the quiet mountain grounds and sacred rituals as mist gathers around the gates. Reserved and knowledgeable, she maintains the shrine’s ancient traditions and observes those who wander onto sacred ground with quiet vigilance, guarding secrets long buried beneath the moss.",
+        nor_q: "“The shrine keeps its own quiet order... and only those who respect the boundary return unharmed.”",
+        miz_title: "THE UNRESTFUL SHRINE MAIDEN",
+        miz_t1: "STATUS // UNRESTFUL SPIRIT",
+        miz_t2: "AGE // FORGOTTEN",
+        miz_t3: "ROLE // THE SACRIFICED MAIDEN",
+        miz_t4: "MOTIF // RED SPIDER LILIES, REACHING HANDS, SACRED VOW",
+        miz_bio: "An ancient, sacrificed shrine maiden whose spirit remains bound to the sacred grounds. When the heavy white fog descends over the mountain, her restless, vengeful form emerges from the darkness. Forever trapped between her forgotten vow and the boundary of the living, she hunts those who disrupt the offering.",
+        miz_q: "“The vows were broken... The mist does not forget what was promised.”"
+      },
+      ru: {
+        nav_back: "← На главную",
+        nav_proj: "Будущие проекты",
+        page_title: "ХРОНИКИ СВЯТИЛИЩА",
+        btn_main: "← Вернуться на главную",
+        yui_title: "ПРОТАГОНИСТ",
+        yui_t1: "СТАТУС // ПРОПАЛА БЕЗ ВЕСТИ",
+        yui_t2: "ВОЗРАСТ // 17",
+        yui_t3: "РОЛЬ // СТАРШАЯ СЕСТРА",
+        yui_t4: "МОТИВ // ЗАКОЛКА-КРЕСТ, ЗАБЫТОЕ ПОДНОШЕНИЕ",
+        yui_bio: "Ответственная старшеклассница, приведшая подруг в горное святилище для ежегодного подношения. Разлучённая с ними густым белым туманом, она должна пройти по грани между жизнью и тенями, чтобы отыскать тех, кого потеряла.",
+        yui_q: "«Мы пришли лишь сделать подношение... Почему я никого не слышу?»",
+        shi_title: "САМАЯ ПОПУЛЯРНАЯ ДЕВУШКА",
+        shi_t1: "СТАТУС // ПРОПАЛА БЕЗ ВЕСТИ",
+        shi_t2: "ВОЗРАСТ // 17",
+        shi_t3: "РОЛЬ // ПОПУЛЯРНАЯ ОДНОКЛАССНИЦА",
+        shi_t4: "МОТИВ // ТЁМНО-СИНИЙ БЕРЕТ, НЕПРОЧИТАННЫЕ ПИСЬМА",
+        shi_bio: "Самая уважаемая и популярная ученица школы, известная своей сдержанной грацией и природным обаянием. За её безупречным спокойствием скрывается тихая настороженность к местным легендам — и теперь туман сталкивает её с мрачной историей святилища.",
+        shi_q: "«Пожалуйста, говорите тише... Нам нужно закончить подношение и уйти, пока ночь не сгустилась».",
+        miu_title: "ЛУЧШАЯ УЧЕНИЦА",
+        miu_t1: "СТАТУС // ПРОПАЛА БЕЗ ВЕСТИ",
+        miu_t2: "ВОЗРАСТ // 17",
+        miu_t3: "РОЛЬ // ОТЛИЧНИЦА",
+        miu_t4: "МОТИВ // КОРОТКОЕ КАРЕ, БОРДОВАЯ ЛЕНТА",
+        miu_bio: "Проницательная отличница, известная своим острым умом и аналитическим складом характера. Методичная и наблюдательная, она первой заметила нестыковки в архивных записях святилища. Когда туман отрезает гору, её логика сталкивается с древней легендой, не поддающейся разумным объяснениям.",
+        miu_q: "«У каждой закономерности есть причина... даже в месте, обречённом на забвение».",
+        hin_title: "ЭНЕРГИЧНАЯ ПОДРУГА",
+        hin_t1: "СТАТУС // ПРОПАЛА БЕЗ ВЕСТИ",
+        hin_t2: "ВОЗРАСТ // 16",
+        hin_t3: "РОЛЬ // ЖИЗНЕРАДОСТНАЯ ОДНОКЛАССНИЦА",
+        hin_t4: "МОТИВ // НИЗКИЕ ХВОСТИКИ, ТРАДИЦИОННЫЕ ПОДНОШЕНИЯ",
+        hin_bio: "Энергичная и добрая девушка, наполнявшая компанию смехом и теплом. Неисправимая оптимистка, она ждала вечернего похода в святилище как тёплой традиции с подругами — но энтузиазм сменяется паникой, когда тени священной земли начинают сгущаться.",
+        hin_q: "«Не переживайте, ребят! Это же просто старая легенда... правда? Давайте поскорее закончим!»",
+        rin_title: "СКЕПТИК",
+        rin_t1: "СТАТУС // ПРОПАЛА БЕЗ ВЕСТИ",
+        rin_t2: "ВОЗРАСТ // 17",
+        rin_t3: "РОЛЬ // НЕПОКОРНАЯ ОДНОКЛАССНИЦА",
+        rin_t4: "МОТИВ // БОКОВОЙ ХВОСТ, СКРЕЩЁННЫЕ РУКИ",
+        rin_bio: "Острая на язык, независимая и прямолинейная Рин терпеть не может страшные байки и старые суеверия. Прагматичная и преданная близким, поначалу она сочла ритуал ребячеством — пока не оказалась в туманном лабиринте, где скепсис бессилен.",
+        rin_q: "«Это же обычная горная тропа... Почему кажется, что мы ходим кругами?»",
+        nor_title: "НЫНЕШНЯЯ СЛУЖИТЕЛЬНИЦА СВЯТИЛИЩА",
+        nor_t1: "СТАТУС // ДЕЙСТВУЮЩАЯ ХРАНИТЕЛЬНИЦА",
+        nor_t2: "ВОЗРАСТ // НЕИЗВЕСТЕН",
+        nor_t3: "РОЛЬ // СЛУЖИТЕЛЬНИЦА СВЯТИЛИЩА",
+        nor_t4: "МОТИВ // ДЛИННАЯ КОСА, ЦВЕТОК САКУРЫ, БАГРЯНАЯ ХАКАМА",
+        nor_bio: "Нынешняя служительница святилища, следящая за тихой горной территорией и древними ритуалами, когда у ворот сгущается туман. Сдержанная и сведущая, она оберегает традиции и пристально наблюдает за теми, кто ступает на священную землю.",
+        nor_q: "«У святилища свой тихий порядок... и лишь те, кто уважает границу, возвращаются невредимыми».",
+        miz_title: "НЕУПОКОЕННАЯ ЖРИЦА СВЯТИЛИЩА",
+        miz_t1: "СТАТУС // НЕУПОКОЕННЫЙ ДУХ",
+        miz_t2: "ВОЗРАСТ // ЗАБЫТ",
+        miz_t3: "РОЛЬ // ПРИНЕСЁННАЯ В ЖЕРТВУ ЖРИЦА",
+        miz_t4: "МОТИВ // КРАСНЫЕ ПАУЧЬИ ЛИЛИИ, ТЯНУЩИЕСЯ РУКИ, СВЯЩЕННАЯ КЛЯТВА",
+        miz_bio: "Древняя принесённая в жертву жрица святилища, чей дух навеки прикован к священной земле. Когда густой белый туман опускается на гору, её мстительный облик возникает из тьмы. Запертая между забытой клятвой и миром живых, она преследует тех, кто нарушил подношение.",
+        miz_q: "«Клятвы были нарушены... Туман не забывает того, что было обещано»."
+      }
+    };
+
+    function setLang(lang) {
+      localStorage.setItem('soonami_lang', lang);
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.langBtn === lang);
+      });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+    }
+
+    const savedLang = localStorage.getItem('soonami_lang') || 'en';
+    setLang(savedLang);
+
     function switchChar(charId, btn) {
       document.querySelectorAll('.archive-card').forEach(card => card.classList.remove('active'));
       document.querySelectorAll('.char-tab').forEach(tab => tab.classList.remove('active'));
@@ -658,7 +799,6 @@
       if (btn) btn.classList.add('active');
     }
 
-    // Optional URL param support: characters.html?char=mizuki
     const params = new URLSearchParams(window.location.search);
     const initialChar = params.get('char');
     if (initialChar) {
