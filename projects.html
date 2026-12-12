@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BOKYAKU — A Japanese Folklore Horror Visual Novel | Soonami Dev</title>
+  <title>Future Projects — Soonami Dev | Moonlight Brews &amp; Chloe Reed</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+JP:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -21,8 +21,11 @@
       --border-ornament: rgba(158, 107, 116, 0.35);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       background-color: var(--bg-void);
@@ -70,49 +73,12 @@
       background: linear-gradient(180deg, rgba(9,8,12,0.18) 0%, rgba(25,20,31,0.32) 55%, rgba(9,8,12,0.92) 100%);
     }
 
-    .petals-container {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    .petal {
-      position: absolute;
-      top: -20px;
-      width: 10px;
-      height: 16px;
-      background: linear-gradient(135deg, #c92a3e, #5c0f19);
-      border-radius: 50% 0 50% 50%;
-      opacity: 0.55;
-      animation: fall linear infinite;
-    }
-
-    @keyframes fall {
-      0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
-      15% { opacity: 0.65; }
-      85% { opacity: 0.5; }
-      100% { transform: translateY(110vh) rotate(360deg) translateX(70px); opacity: 0; }
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     header {
       position: sticky;
       top: 0;
       z-index: 50;
       backdrop-filter: blur(12px);
-      background: rgba(9, 8, 12, 0.86);
+      background: rgba(9, 8, 12, 0.88);
       border-bottom: 1px solid var(--border-ornament);
     }
 
@@ -124,6 +90,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -145,53 +112,33 @@
       font-family: 'Noto Serif JP', serif;
       font-size: 0.9rem;
       color: var(--crimson-bright);
-      animation: kanjiPulse 3.5s ease-in-out infinite;
     }
 
-    @keyframes kanjiPulse {
-      0%, 100% { text-shadow: 0 0 6px rgba(201, 42, 62, 0.25); opacity: 0.85; }
-      50% { text-shadow: 0 0 16px rgba(201, 42, 62, 0.8); opacity: 1; }
-    }
-
-    .nav-right {
+    .nav-actions {
       display: flex;
       align-items: center;
-      gap: 1.4rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 1.35rem;
+    .nav-link {
       font-family: 'Space Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.11em;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-    }
-
-    nav a {
-      color: var(--text-dim);
+      color: var(--gold-dust);
       text-decoration: none;
-      position: relative;
-      padding-bottom: 4px;
-      transition: color 0.25s;
+      border: 1px solid var(--border-ornament);
+      background: var(--bg-panel);
+      padding: 0.45rem 0.9rem;
+      transition: all 0.25s ease;
     }
 
-    nav a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 1px;
-      background: var(--crimson-bright);
-      transition: width 0.3s ease;
+    .nav-link:hover {
+      border-color: var(--crimson-bright);
+      background: rgba(142, 28, 43, 0.25);
     }
 
-    nav a:hover { color: var(--gold-dust); }
-    nav a:hover::after { width: 100%; }
-
-    /* Language Switcher */
     .lang-switch {
       display: inline-flex;
       border: 1px solid var(--border-ornament);
@@ -206,7 +153,7 @@
       font-family: 'Space Mono', monospace;
       font-size: 0.7rem;
       letter-spacing: 0.1em;
-      padding: 0.38rem 0.65rem;
+      padding: 0.42rem 0.65rem;
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -222,598 +169,198 @@
       z-index: 2;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 1.5rem;
+      padding: 3.5rem 1.5rem 2rem;
     }
 
-    .hero {
-      min-height: 88vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
+    .page-header {
       text-align: center;
-      padding: 5rem 1rem 4rem;
+      margin-bottom: 3rem;
+      animation: fadeIn 0.7s ease;
     }
 
-    .hero > * {
-      animation: heroEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .page-header span {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.25em;
+      color: var(--crimson-bright);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.5rem;
     }
 
-    .hero > *:nth-child(2) { animation-delay: 0.1s; }
-    .hero > *:nth-child(3) { animation-delay: 0.2s; }
-    .hero > *:nth-child(4) { animation-delay: 0.3s; }
-    .hero > *:nth-child(5) { animation-delay: 0.4s; }
-    .hero > *:nth-child(6) { animation-delay: 0.5s; }
+    .page-header h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      color: var(--gold-dust);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.6rem;
+    }
 
-    @keyframes heroEnter {
-      from { opacity: 0; transform: translateY(18px); }
+    .page-header p {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 1.22rem;
+      color: var(--text-dim);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .archive-tag {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.22em;
-      color: var(--rose-muted);
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-ornament);
+      padding: 2.2rem;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 2.2rem;
+      align-items: center;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--crimson-bright);
+    }
+
+    .project-cover {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: radial-gradient(circle at center, #25192b 0%, #0b080e 100%);
       border: 1px solid var(--border-ornament);
-      background: rgba(25, 20, 31, 0.75);
-      padding: 0.4rem 1.2rem;
-      margin-bottom: 1.6rem;
-      text-transform: uppercase;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .hero-kanji {
-      font-family: 'Noto Serif JP', serif;
-      font-size: 1.5rem;
-      letter-spacing: 0.6em;
-      color: var(--crimson-bright);
-      margin-bottom: 0.5rem;
-      padding-left: 0.6em;
+    .project-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
-    .hero h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(3.2rem, 9vw, 6.2rem);
-      font-weight: 900;
-      letter-spacing: 0.18em;
-      color: var(--gold-dust);
-      text-shadow: 0 0 35px rgba(201, 42, 62, 0.35);
-      line-height: 1.05;
-      padding-left: 0.18em;
-      animation: titleGlow 4.5s ease-in-out infinite alternate;
-    }
-
-    @keyframes titleGlow {
-      from { text-shadow: 0 0 25px rgba(201, 42, 62, 0.25); }
-      to { text-shadow: 0 0 45px rgba(201, 42, 62, 0.55); }
-    }
-
-    .hero-subtitle {
+    .cover-placeholder {
+      text-align: center;
+      padding: 1.2rem;
       font-family: 'Space Mono', monospace;
-      font-size: 0.85rem;
-      letter-spacing: 0.22em;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
       color: var(--rose-muted);
-      margin-top: 1rem;
-      text-transform: uppercase;
     }
 
-    .hero-quote {
-      max-width: 640px;
-      margin: 2rem auto;
-      font-size: 1.35rem;
-      font-style: italic;
-      color: var(--text-main);
-      opacity: 0.92;
-    }
-
-    .cta-group {
+    .project-meta-top {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-ornament);
+      color: var(--gold-dust);
+    }
+
+    .badge.accent {
+      border-color: var(--crimson-bright);
+      color: #f09aa5;
+    }
+
+    .project-card h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      color: var(--gold-dust);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.35rem;
+    }
+
+    .project-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      color: var(--rose-muted);
+      margin-bottom: 1.1rem;
+      text-transform: uppercase;
+    }
+
+    .project-desc {
+      font-size: 1.22rem;
+      color: var(--text-main);
+      margin-bottom: 1.2rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-top: 1px solid var(--border-ornament);
+      padding-top: 1rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+    }
+
+    .bottom-nav {
+      margin-top: 3rem;
+      display: flex;
       justify-content: center;
-      margin-top: 0.8rem;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
     .btn {
       font-family: 'Space Mono', monospace;
       font-size: 0.78rem;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      padding: 0.9rem 1.85rem;
+      padding: 0.85rem 1.8rem;
       text-decoration: none;
       border: 1px solid var(--rose-muted);
-      transition: all 0.3s ease;
-      cursor: pointer;
-      display: inline-block;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--crimson), #59101a);
-      color: var(--gold-dust);
-      border-color: var(--crimson-bright);
-      box-shadow: 0 0 25px rgba(142, 28, 43, 0.45);
-    }
-
-    .btn-primary:hover {
-      background: var(--crimson-bright);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 32px rgba(201, 42, 62, 0.65);
-    }
-
-    .btn-secondary {
-      background: rgba(25, 20, 31, 0.82);
-      color: var(--gold-dust);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--gold-dust);
-      background: rgba(216, 199, 179, 0.09);
-      transform: translateY(-2px);
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      margin: 4.5rem 0 3rem;
-      color: var(--rose-muted);
-    }
-
-    .divider::before,
-    .divider::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      max-width: 240px;
-      background: linear-gradient(90deg, transparent, var(--border-ornament), transparent);
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .section-header span {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.25em;
-      color: var(--crimson-bright);
-      text-transform: uppercase;
-      display: block;
-      margin-bottom: 0.4rem;
-    }
-
-    .section-header h2 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      color: var(--gold-dust);
-      letter-spacing: 0.14em;
-    }
-
-    .trailer-frame {
-      background: var(--bg-card);
-      border: 2px solid var(--border-ornament);
-      padding: 1.25rem;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-      position: relative;
-    }
-
-    .trailer-frame::before {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border: 1px solid rgba(216, 199, 179, 0.12);
-      pointer-events: none;
-    }
-
-    .video-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: radial-gradient(circle at center, #1d1422 0%, #09070b 100%);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .video-box iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-
-    .trailer-placeholder {
-      text-align: center;
-      padding: 2rem;
-      max-width: 520px;
-    }
-
-    .play-seal {
-      width: 74px;
-      height: 74px;
-      margin: 0 auto 1.2rem;
-      border-radius: 50%;
-      border: 1px solid var(--crimson-bright);
-      background: rgba(142, 28, 43, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold-dust);
-      font-size: 1.5rem;
-      box-shadow: 0 0 28px rgba(201, 42, 62, 0.35);
-      animation: sealPulse 2.8s ease-in-out infinite;
-    }
-
-    @keyframes sealPulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(201, 42, 62, 0.3); }
-      50% { transform: scale(1.06); box-shadow: 0 0 36px rgba(201, 42, 62, 0.65); }
-    }
-
-    .trailer-placeholder h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.4rem;
-      color: var(--gold-dust);
-      letter-spacing: 0.12em;
-      margin-bottom: 0.5rem;
-    }
-
-    .trailer-placeholder p {
-      font-size: 1.1rem;
-      color: var(--text-dim);
-      margin-bottom: 1rem;
-    }
-
-    .trailer-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      padding-top: 1rem;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      color: var(--rose-muted);
-    }
-
-    .screenshots-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .shot-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-ornament);
-      padding: 0.9rem;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-      cursor: pointer;
-    }
-
-    .shot-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--crimson-bright);
-      box-shadow: 0 14px 35px rgba(142, 28, 43, 0.25);
-    }
-
-    .shot-frame {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: radial-gradient(circle at center, #201626 0%, #0b080e 100%);
-      border: 1px solid rgba(158, 107, 116, 0.25);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .shot-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .shot-card:hover .shot-frame img { transform: scale(1.04); }
-
-    .shot-placeholder {
-      text-align: center;
-      padding: 1rem;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      color: var(--rose-muted);
-    }
-
-    .shot-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.75rem 0.25rem 0.2rem;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      color: var(--gold-dust);
-    }
-
-    .shot-meta span.tag {
-      color: var(--rose-muted);
-      font-size: 0.65rem;
-    }
-
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(5, 4, 8, 0.92);
-      backdrop-filter: blur(8px);
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-    }
-
-    .lightbox.open { display: flex; }
-
-    .lightbox-inner {
-      max-width: 960px;
-      width: 100%;
-      background: var(--bg-card);
-      border: 2px solid var(--border-ornament);
-      padding: 1rem;
-    }
-
-    .lightbox-inner img {
-      width: 100%;
-      max-height: 75vh;
-      object-fit: contain;
-      display: block;
-      background: #070609;
-    }
-
-    .lightbox-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 0.8rem;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--gold-dust);
-    }
-
-    .lightbox-close {
       background: var(--bg-panel);
       color: var(--gold-dust);
-      border: 1px solid var(--border-ornament);
-      padding: 0.4rem 0.9rem;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      cursor: pointer;
-    }
-
-    .lore-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-ornament);
-      padding: 2.8rem;
-      position: relative;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-    }
-
-    .lore-box::before {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border: 1px solid rgba(216, 199, 179, 0.12);
-      pointer-events: none;
-    }
-
-    .lore-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .lore-text p {
-      font-size: 1.25rem;
-      margin-bottom: 1.2rem;
-      color: var(--text-main);
-    }
-
-    .lore-meta {
-      border-left: 1px solid var(--border-ornament);
-      padding-left: 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.1rem;
-    }
-
-    .meta-item {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-ornament);
-      padding: 0.75rem 1rem;
-      transition: border-color 0.25s, transform 0.25s;
-    }
-
-    .meta-item:hover {
-      border-color: var(--crimson-bright);
-      transform: translateX(4px);
-    }
-
-    .meta-label {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.15em;
-      color: var(--rose-muted);
-      text-transform: uppercase;
-    }
-
-    .meta-value {
-      font-family: 'Cinzel', serif;
-      font-size: 1.05rem;
-      color: var(--gold-dust);
-      margin-top: 0.2rem;
-    }
-
-    .two-col-banners {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .banner-card {
-      background: linear-gradient(135deg, rgba(25, 20, 31, 0.95), rgba(18, 15, 22, 0.98));
-      border: 2px solid var(--border-ornament);
-      padding: 2.2rem;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.4rem;
-    }
-
-    .banner-card h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.5rem;
-      color: var(--gold-dust);
-      letter-spacing: 0.12em;
-    }
-
-    .banner-card p {
-      font-size: 1.15rem;
-      color: var(--text-dim);
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .feature-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-ornament);
-      padding: 2rem;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--crimson-bright);
-      box-shadow: 0 12px 30px rgba(142, 28, 43, 0.2);
-    }
-
-    .feature-num {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--crimson-bright);
-      letter-spacing: 0.2em;
-      margin-bottom: 0.6rem;
-    }
-
-    .feature-card h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.25rem;
-      color: var(--gold-dust);
-      margin-bottom: 0.7rem;
-      letter-spacing: 0.08em;
-    }
-
-    .feature-card p {
-      font-size: 1.1rem;
-      color: var(--text-dim);
-    }
-
-    .socials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 1rem;
-      max-width: 920px;
-      margin: 0 auto 2.5rem;
-    }
-
-    .social-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      padding: 1.1rem 1rem;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-ornament);
-      color: var(--gold-dust);
-      text-decoration: none;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
       transition: all 0.25s ease;
     }
 
-    .social-btn span.sub {
-      font-size: 0.65rem;
-      color: var(--rose-muted);
-      letter-spacing: 0.08em;
-      text-transform: none;
-    }
-
-    .social-btn:hover {
+    .btn:hover {
       border-color: var(--crimson-bright);
-      background: rgba(142, 28, 43, 0.22);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 22px rgba(142, 28, 43, 0.25);
+      background: rgba(142, 28, 43, 0.25);
+      transform: translateY(-2px);
     }
 
     footer {
-      margin-top: 6rem;
+      margin-top: 5rem;
       border-top: 1px solid var(--border-ornament);
       background: rgba(12, 10, 16, 0.95);
-      padding: 4rem 1.5rem 3.5rem;
+      padding: 2.5rem 1.5rem;
       text-align: center;
       position: relative;
       z-index: 2;
-    }
-
-    .studio-badge {
-      display: inline-block;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      color: var(--gold-dust);
-      border: 1px solid var(--border-ornament);
-      padding: 0.5rem 1.2rem;
-      margin-bottom: 1rem;
-      text-transform: uppercase;
-    }
-
-    .studio-note {
-      font-size: 1.15rem;
-      color: var(--text-dim);
-      max-width: 560px;
-      margin: 0 auto 2rem;
-    }
-
-    .copyright {
       font-family: 'Space Mono', monospace;
       font-size: 0.7rem;
       color: #665d63;
       letter-spacing: 0.12em;
     }
 
-    @media (max-width: 920px) {
-      .lore-grid { grid-template-columns: 1fr; }
-      .lore-meta {
-        border-left: none;
-        border-top: 1px solid var(--border-ornament);
-        padding-left: 0;
-        padding-top: 1.5rem;
+    @media (max-width: 860px) {
+      .project-card {
+        grid-template-columns: 1fr;
       }
-      nav ul { display: none; }
     }
   </style>
 </head>
@@ -821,25 +368,16 @@
   <div class="bg-pattern"></div>
   <div class="mist-drift"></div>
   <div class="fog-layer"></div>
-  <div class="petals-container" id="petals"></div>
 
   <header>
     <div class="nav-wrap">
       <a href="index.html" class="brand">
-        <span class="brand-title">BOKYAKU</span>
+        <span class="brand-title">SOONAMI DEV</span>
         <span class="brand-kanji">忘却</span>
       </a>
-      <div class="nav-right">
-        <nav>
-          <ul>
-            <li><a href="#trailer" data-i18n="nav_trailer">Trailer</a></li>
-            <li><a href="#screenshots" data-i18n="nav_shots">Screenshots</a></li>
-            <li><a href="#story" data-i18n="nav_story">Chronicles</a></li>
-            <li><a href="characters.html" data-i18n="nav_chars">Characters</a></li>
-            <li><a href="projects.html" data-i18n="nav_projects">Future Projects</a></li>
-            <li><a href="#socials" data-i18n="nav_links">Links</a></li>
-          </ul>
-        </nav>
+      <div class="nav-actions">
+        <a href="index.html" class="nav-link" data-i18n="nav_main">← Bokyaku Main</a>
+        <a href="characters.html" class="nav-link" data-i18n="nav_chars">Characters</a>
         <div class="lang-switch" aria-label="Language switcher">
           <button class="lang-btn active" data-lang-btn="en" onclick="setLang('en')">EN</button>
           <button class="lang-btn" data-lang-btn="ru" onclick="setLang('ru')">RU</button>
@@ -849,353 +387,119 @@
   </header>
 
   <main class="container">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="archive-tag" data-i18n="hero_tag">SHRINE CHRONICLES // IN DEVELOPMENT</div>
-      <div class="hero-kanji">忘 却</div>
-      <h1>BOKYAKU</h1>
-      <div class="hero-subtitle" data-i18n="hero_sub">A Japanese Folklore Horror Visual Novel</div>
-      <p class="hero-quote" data-i18n="hero_quote">
-        “We only came to the mountain shrine to make an annual offering... When the heavy white mist descended, the boundary between the living and the forgotten vanished.”
+    <div class="page-header">
+      <span>SOONAMI DEV // STUDIO ROADMAP</span>
+      <h1 data-i18n="page_title">FUTURE PROJECTS</h1>
+      <p data-i18n="page_sub">
+        An early look at the stories semiesha plans to bring to life after Bokyaku.
       </p>
-      <div class="cta-group">
-        <a href="#trailer" class="btn btn-primary" data-i18n="btn_trailer">Watch Trailer</a>
-        <a href="characters.html" class="btn btn-secondary" data-i18n="btn_chars">Character Archive</a>
-        <a href="projects.html" class="btn btn-secondary" data-i18n="btn_projects">Future Projects</a>
-      </div>
-    </section>
+    </div>
 
-    <div class="divider reveal">❖ ✿ ❖</div>
-
-    <!-- TRAILER -->
-    <section id="trailer" class="reveal">
-      <div class="section-header">
-        <span data-i18n="tr_kicker">VISUAL TRANSMISSION // TEASER &amp; TRAILER</span>
-        <h2 data-i18n="tr_title">INTO THE WHITE MIST</h2>
-      </div>
-
-      <div class="trailer-frame">
-        <div class="video-box">
-          <!--
-          <iframe
-            src="https://www.youtube.com/embed/YOUR_VIDEO_ID?rel=0"
-            title="BOKYAKU Official Trailer"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-          -->
-          <div class="trailer-placeholder">
-            <div class="play-seal">▶</div>
-            <h3 data-i18n="tr_soon">OFFICIAL TRAILER — SOON</h3>
-            <p data-i18n="tr_desc">
-              Teaser &amp; gameplay preview are currently being cut by semiesha at Soonami Dev.
-            </p>
-            <a href="#socials" class="btn btn-secondary" style="padding: 0.65rem 1.4rem; font-size: 0.72rem;" data-i18n="tr_notify">
-              Get notified on socials
-            </a>
+    <div class="projects-list">
+      <!-- PROJECT 1: MOONLIGHT BREWS -->
+      <article class="project-card">
+        <div class="project-cover">
+          <img src="project-moonlight.png" alt="Moonlight Brews" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <div class="cover-placeholder" style="display:none;">
+            [ CONCEPT ART: project-moonlight.png ]
           </div>
         </div>
-
-        <div class="trailer-caption">
-          <span data-i18n="tr_audio">AUDIO // RECOMMENDED WITH HEADPHONES</span>
-          <span>STUDIO // SOONAMI DEV</span>
-        </div>
-      </div>
-    </section>
-
-    <div class="divider reveal">❖ ✿ ❖</div>
-
-    <!-- SCREENSHOTS -->
-    <section id="screenshots" class="reveal">
-      <div class="section-header">
-        <span data-i18n="sh_kicker">GALLERY // SCENES &amp; ATMOSPHERE</span>
-        <h2 data-i18n="sh_title">SCREENSHOTS</h2>
-      </div>
-
-      <div class="screenshots-grid">
-        <div class="shot-card" onclick="openLightbox('screen1.png', 'CAPTURE 01 // MOUNTAIN SHRINE MIST')">
-          <div class="shot-frame">
-            <img src="screen1.png" alt="Screenshot 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="shot-placeholder" style="display:none;">[ SCREENSHOT: screen1.png ]</div>
+        <div>
+          <div class="project-meta-top">
+            <span class="badge accent">PROJECT 01 // IN CONCEPT</span>
+            <span class="badge" data-i18n="p1_genre">COZY &amp; DARK MYSTERY</span>
           </div>
-          <div class="shot-meta">
-            <span>CAPTURE 01</span>
-            <span class="tag" data-i18n="sh_1">Mountain Shrine</span>
+          <h2>MOONLIGHT BREWS</h2>
+          <div class="project-sub" data-i18n="p1_sub">Alchemy, a cozy village shop, and an attic secret</div>
+          <p class="project-desc" data-i18n="p1_desc">
+            Follow Destiny, a young witch-alchemist running her own cozy potion shop in a quiet village. One day, she accidentally discovers an uninvited guest living in her attic—just as mysterious wisps of darkness begin appearing across the village.
+          </p>
+          <div class="project-tags">
+            <span data-i18n="p1_t1">// PROTAGONIST: DESTINY</span>
+            <span data-i18n="p1_t2">// VIBE: COZY VILLAGE &amp; CREEPING SHADOWS</span>
+            <span>// STUDIO: SOONAMI DEV</span>
           </div>
         </div>
+      </article>
 
-        <div class="shot-card" onclick="openLightbox('screen2.png', 'CAPTURE 02 // RED SPIDER LILIES')">
-          <div class="shot-frame">
-            <img src="screen2.png" alt="Screenshot 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="shot-placeholder" style="display:none;">[ SCREENSHOT: screen2.png ]</div>
-          </div>
-          <div class="shot-meta">
-            <span>CAPTURE 02</span>
-            <span class="tag" data-i18n="sh_2">Sacred Grounds</span>
-          </div>
-        </div>
-
-        <div class="shot-card" onclick="openLightbox('screen3.png', 'CAPTURE 03 // FORGOTTEN VOW')">
-          <div class="shot-frame">
-            <img src="screen3.png" alt="Screenshot 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="shot-placeholder" style="display:none;">[ SCREENSHOT: screen3.png ]</div>
-          </div>
-          <div class="shot-meta">
-            <span>CAPTURE 03</span>
-            <span class="tag" data-i18n="sh_3">Nightfall</span>
+      <!-- PROJECT 2: CHLOE REED -->
+      <article class="project-card">
+        <div class="project-cover">
+          <img src="project-chloe.png" alt="Chloe Reed — Part 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <div class="cover-placeholder" style="display:none;">
+            [ CONCEPT ART: project-chloe.png ]
           </div>
         </div>
-      </div>
-    </section>
-
-    <div class="divider reveal">❖ ✿ ❖</div>
-
-    <!-- STORY -->
-    <section id="story" class="reveal">
-      <div class="section-header">
-        <span data-i18n="st_kicker">RECORD No. 000 // THE OFFERING</span>
-        <h2 data-i18n="st_title">THE FORGOTTEN VOW</h2>
-      </div>
-      <div class="lore-box">
-        <div class="lore-grid">
-          <div class="lore-text">
-            <p data-i18n="st_p1">
-              High in the mist-shrouded mountains stands an ancient shrine where villagers have made offerings for generations. What was meant to be an ordinary ritual for a group of Japanese schoolgirls turns into a nightmare when a creeping white fog severs them from the world below.
-            </p>
-            <p data-i18n="st_p2">
-              Separated from her friends and trapped on the sacred grounds, Yui must uncover the dark truth behind a broken vow—and survive the wrath of an unrestful shrine maiden who never forgot what was promised.
-            </p>
+        <div>
+          <div class="project-meta-top">
+            <span class="badge accent">PROJECT 02 // PART 1 IN CONCEPT</span>
+            <span class="badge" data-i18n="p2_genre">DETECTIVE SERIES // USA</span>
           </div>
-          <div class="lore-meta">
-            <div class="meta-item">
-              <div class="meta-label" data-i18n="meta_genre_l">GENRE</div>
-              <div class="meta-value" data-i18n="meta_genre_v">Folklore Horror Visual Novel</div>
-            </div>
-            <div class="meta-item">
-              <div class="meta-label" data-i18n="meta_dev_l">DEVELOPER</div>
-              <div class="meta-value">Soonami Dev (semiesha)</div>
-            </div>
-            <div class="meta-item">
-              <div class="meta-label" data-i18n="meta_stat_l">STATUS</div>
-              <div class="meta-value" data-i18n="meta_stat_v">In Active Production</div>
-            </div>
-            <div class="meta-item">
-              <div class="meta-label" data-i18n="meta_plat_l">PLATFORMS</div>
-              <div class="meta-value">PC (Windows / macOS)</div>
-            </div>
+          <h2 data-i18n="p2_title">CHLOE REED — PART 1</h2>
+          <div class="project-sub" data-i18n="p2_sub">A detective game series following a young investigator in the USA</div>
+          <p class="project-desc" data-i18n="p2_desc">
+            The first installment in a detective series starring Chloe Reed—a young sleuth in the United States training to become an art restorer and archivist in her cozy hometown. Before she can even finish her studies, she gets pulled into intricate cases that only she can unravel. Disguises, aliases, danger, secrets, and surveillance await.
+          </p>
+          <div class="project-tags">
+            <span data-i18n="p2_t1">// DISGUISES &amp; ALIASES</span>
+            <span data-i18n="p2_t2">// SURVEILLANCE, SECRETS &amp; DANGER</span>
+            <span data-i18n="p2_t3">// SERIES: PART 1</span>
           </div>
         </div>
-      </div>
-    </section>
+      </article>
+    </div>
 
-    <div class="divider reveal">❖ ✿ ❖</div>
-
-    <!-- PAGES TRANSITIONS -->
-    <section class="reveal">
-      <div class="two-col-banners">
-        <div class="banner-card">
-          <div>
-            <div class="archive-tag" style="margin-bottom: 0.9rem;">RECORDS No. 001 – 007</div>
-            <h3 data-i18n="ban_char_t">CHARACTER ARCHIVE</h3>
-            <p style="margin-top: 0.7rem;" data-i18n="ban_char_p">
-              Full dossiers, motifs, and quotes of Yui, Shiori, Miu, Hina, Rin, Norimiko, and Mizuki.
-            </p>
-          </div>
-          <a href="characters.html" class="btn btn-secondary" data-i18n="ban_char_b">Open Archive</a>
-        </div>
-
-        <div class="banner-card">
-          <div>
-            <div class="archive-tag" style="margin-bottom: 0.9rem;">SOONAMI DEV ROADMAP</div>
-            <h3 data-i18n="ban_proj_t">FUTURE PROJECTS</h3>
-            <p style="margin-top: 0.7rem;" data-i18n="ban_proj_p">
-              Early glimpses of what comes next after Bokyaku: Moonlight Brews and the Chloe Reed detective series.
-            </p>
-          </div>
-          <a href="projects.html" class="btn btn-primary" data-i18n="ban_proj_b">Explore Future Projects</a>
-        </div>
-      </div>
-    </section>
-
-    <div class="divider reveal">❖ ✿ ❖</div>
-
-    <!-- FEATURES -->
-    <section id="features" class="reveal">
-      <div class="section-header">
-        <span data-i18n="ft_kicker">SYSTEM // GAMEPLAY</span>
-        <h2 data-i18n="ft_title">WHAT AWAITS IN THE MIST</h2>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-num">01 // ATMOSPHERE</div>
-          <h3 data-i18n="ft_1_t">Japanese Folklore Horror</h3>
-          <p data-i18n="ft_1_p">Inspired by Shinto shrine rituals, cursed mountain legends, and the ominous symbolism of red spider lilies.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-num">02 // CHOICES</div>
-          <h3 data-i18n="ft_2_t">Branching Fates</h3>
-          <p data-i18n="ft_2_p">Every decision in the fog shapes the trust between the girls and determines who survives the night.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-num">03 // ARCHIVES</div>
-          <h3 data-i18n="ft_3_t">Shrine Chronicles</h3>
-          <p data-i18n="ft_3_p">Collect lost records, ritual talismans, and character files to piece together the truth behind the sacrifice.</p>
-        </div>
-      </div>
-    </section>
+    <div class="bottom-nav">
+      <a href="index.html" class="btn" data-i18n="btn_back">← Return to Bokyaku</a>
+      <a href="characters.html" class="btn" data-i18n="btn_chars">Bokyaku Character Archive</a>
+    </div>
   </main>
 
-  <!-- LIGHTBOX MODAL -->
-  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
-    <div class="lightbox-inner">
-      <img id="lightboxImg" src="" alt="Preview" />
-      <div class="lightbox-bar">
-        <span id="lightboxCaption">SCREENSHOT</span>
-        <button class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('open')">CLOSE [ESC]</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- FOOTER / SOCIALS -->
-  <footer id="socials" class="reveal">
-    <div class="studio-badge">SOONAMI DEV // SOLO INDIE STUDIO</div>
-    <p class="studio-note" data-i18n="foot_note">
-      Crafted with passion and sleepless nights by semiesha. Follow Bokyaku and upcoming Soonami Dev titles for devlogs and updates.
-    </p>
-
-    <div class="socials-grid">
-      <a href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
-        Telegram
-        <span class="sub">Devlog &amp; News</span>
-      </a>
-      <a href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
-        Discord
-        <span class="sub">Community</span>
-      </a>
-      <a href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
-        YouTube
-        <span class="sub">Trailers &amp; Clips</span>
-      </a>
-      <a href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
-        TikTok
-        <span class="sub">Shorts &amp; Vibe</span>
-      </a>
-      <a href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
-        X / Twitter
-        <span class="sub">Updates &amp; Art</span>
-      </a>
-      <a href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
-        Itch.io
-        <span class="sub">Builds &amp; Page</span>
-      </a>
-    </div>
-
-    <div class="copyright">
-      © 2026 SOONAMI DEV (SEMIESHA) — ALL RIGHTS RESERVED. BOKYAKU (忘却)
-    </div>
+  <footer>
+    © 2026 SOONAMI DEV (SEMIESHA) — ALL RIGHTS RESERVED.
   </footer>
 
   <script>
     const translations = {
       en: {
-        nav_trailer: "Trailer",
-        nav_shots: "Screenshots",
-        nav_story: "Chronicles",
+        nav_main: "← Bokyaku Main",
         nav_chars: "Characters",
-        nav_projects: "Future Projects",
-        nav_links: "Links",
-        hero_tag: "SHRINE CHRONICLES // IN DEVELOPMENT",
-        hero_sub: "A Japanese Folklore Horror Visual Novel",
-        hero_quote: "“We only came to the mountain shrine to make an annual offering... When the heavy white mist descended, the boundary between the living and the forgotten vanished.”",
-        btn_trailer: "Watch Trailer",
-        btn_chars: "Character Archive",
-        btn_projects: "Future Projects",
-        tr_kicker: "VISUAL TRANSMISSION // TEASER & TRAILER",
-        tr_title: "INTO THE WHITE MIST",
-        tr_soon: "OFFICIAL TRAILER — SOON",
-        tr_desc: "Teaser & gameplay preview are currently being cut by semiesha at Soonami Dev.",
-        tr_notify: "Get notified on socials",
-        tr_audio: "AUDIO // RECOMMENDED WITH HEADPHONES",
-        sh_kicker: "GALLERY // SCENES & ATMOSPHERE",
-        sh_title: "SCREENSHOTS",
-        sh_1: "Mountain Shrine",
-        sh_2: "Sacred Grounds",
-        sh_3: "Nightfall",
-        st_kicker: "RECORD No. 000 // THE OFFERING",
-        st_title: "THE FORGOTTEN VOW",
-        st_p1: "High in the mist-shrouded mountains stands an ancient shrine where villagers have made offerings for generations. What was meant to be an ordinary ritual for a group of Japanese schoolgirls turns into a nightmare when a creeping white fog severs them from the world below.",
-        st_p2: "Separated from her friends and trapped on the sacred grounds, Yui must uncover the dark truth behind a broken vow—and survive the wrath of an unrestful shrine maiden who never forgot what was promised.",
-        meta_genre_l: "GENRE",
-        meta_genre_v: "Folklore Horror Visual Novel",
-        meta_dev_l: "DEVELOPER",
-        meta_stat_l: "STATUS",
-        meta_stat_v: "In Active Production",
-        meta_plat_l: "PLATFORMS",
-        ban_char_t: "CHARACTER ARCHIVE",
-        ban_char_p: "Full dossiers, motifs, and quotes of Yui, Shiori, Miu, Hina, Rin, Norimiko, and Mizuki.",
-        ban_char_b: "Open Archive",
-        ban_proj_t: "FUTURE PROJECTS",
-        ban_proj_p: "Early glimpses of what comes next after Bokyaku: Moonlight Brews and the Chloe Reed detective series.",
-        ban_proj_b: "Explore Future Projects",
-        ft_kicker: "SYSTEM // GAMEPLAY",
-        ft_title: "WHAT AWAITS IN THE MIST",
-        ft_1_t: "Japanese Folklore Horror",
-        ft_1_p: "Inspired by Shinto shrine rituals, cursed mountain legends, and the ominous symbolism of red spider lilies.",
-        ft_2_t: "Branching Fates",
-        ft_2_p: "Every decision in the fog shapes the trust between the girls and determines who survives the night.",
-        ft_3_t: "Shrine Chronicles",
-        ft_3_p: "Collect lost records, ritual talismans, and character files to piece together the truth behind the sacrifice.",
-        foot_note: "Crafted with passion and sleepless nights by semiesha. Follow Bokyaku and upcoming Soonami Dev titles for devlogs and updates."
+        page_title: "FUTURE PROJECTS",
+        page_sub: "An early look at the stories semiesha plans to bring to life after Bokyaku.",
+        p1_genre: "COZY & DARK MYSTERY",
+        p1_sub: "Alchemy, a cozy village shop, and an attic secret",
+        p1_desc: "Follow Destiny, a young witch-alchemist running her own cozy potion shop in a quiet village. One day, she accidentally discovers an uninvited guest living in her attic—just as mysterious wisps of darkness begin appearing across the village.",
+        p1_t1: "// PROTAGONIST: DESTINY",
+        p1_t2: "// VIBE: COZY VILLAGE & CREEPING SHADOWS",
+        p2_genre: "DETECTIVE SERIES // USA",
+        p2_title: "CHLOE REED — PART 1",
+        p2_sub: "A detective game series following a young investigator in the USA",
+        p2_desc: "The first installment in a detective series starring Chloe Reed—a young sleuth in the United States training to become an art restorer and archivist in her cozy hometown. Before she can even finish her studies, she gets pulled into intricate cases that only she can unravel. Disguises, aliases, danger, secrets, and surveillance await.",
+        p2_t1: "// DISGUISES & ALIASES",
+        p2_t2: "// SURVEILLANCE, SECRETS & DANGER",
+        p2_t3: "// SERIES: PART 1",
+        btn_back: "← Return to Bokyaku",
+        btn_chars: "Bokyaku Character Archive"
       },
       ru: {
-        nav_trailer: "Трейлер",
-        nav_shots: "Скриншоты",
-        nav_story: "Хроники",
+        nav_main: "← На главную (Bokyaku)",
         nav_chars: "Персонажи",
-        nav_projects: "Будущие игры",
-        nav_links: "Ссылки",
-        hero_tag: "ХРОНИКИ СВЯТИЛИЩА // В РАЗРАБОТКЕ",
-        hero_sub: "Визуальная новелла в жанре японского фольклорного хоррора",
-        hero_quote: "«Мы пришли в горное святилище лишь ради ежегодного подношения... Но когда спустился густой белый туман, грань между живыми и забытыми исчезла».",
-        btn_trailer: "Смотреть трейлер",
-        btn_chars: "Архив персонажей",
-        btn_projects: "Будущие проекты",
-        tr_kicker: "ВИДЕОЗАПИСЬ // ТИЗЕР И ТРЕЙЛЕР",
-        tr_title: "В БЕЛОМ ТУМАНЕ",
-        tr_soon: "ОФИЦИАЛЬНЫЙ ТРЕЙЛЕР — СКОРО",
-        tr_desc: "Тизер и геймплейный превью-ролик прямо сейчас монтируются semiesha в студии Soonami Dev.",
-        tr_notify: "Следить в соцсетях",
-        tr_audio: "ЗВУК // РЕКОМЕНДУЕТСЯ ИГРАТЬ В НАУШНИКАХ",
-        sh_kicker: "ГАЛЕРЕЯ // СЦЕНЫ И АТМОСФЕРА",
-        sh_title: "СКРИНШОТЫ",
-        sh_1: "Горное святилище",
-        sh_2: "Священная земля",
-        sh_3: "Наступление ночи",
-        st_kicker: "ЗАПИСЬ № 000 // ПОДНОШЕНИЕ",
-        st_title: "ЗАБЫТАЯ КЛЯТВА",
-        st_p1: "Высоко в окутанных туманом горах стоит древнее святилище, куда жители веками приносили подношения. То, что должно было стать обычным ритуалом для компании японских школьниц, оборачивается кошмаром, когда густой белый туман отрезает их от остального мира.",
-        st_p2: "Разлучённая с подругами и запертая на священной земле, Юи должна раскрыть мрачную правду о нарушенной клятве — и пережить гнев неупокоенной жрицы, которая не забыла то, что было обещано.",
-        meta_genre_l: "ЖАНР",
-        meta_genre_v: "Фольклорный хоррор / Визуальная новелла",
-        meta_dev_l: "РАЗРАБОТЧИК",
-        meta_stat_l: "СТАТУС",
-        meta_stat_v: "В активной разработке",
-        meta_plat_l: "ПЛАТФОРМЫ",
-        ban_char_t: "АРХИВ ПЕРСОНАЖЕЙ",
-        ban_char_p: "Полные досье, мотивы и цитаты Юи, Сиори, Миу, Хины, Рин, Норимико и Мизуки.",
-        ban_char_b: "Открыть архив",
-        ban_proj_t: "БУДУЩИЕ ПРОЕКТЫ",
-        ban_proj_p: "Ранний взгляд на следующие игры после Bokyaku: Moonlight Brews и детективную серию о Хлое Рид.",
-        ban_proj_b: "Смотреть будущие игры",
-        ft_kicker: "СИСТЕМА // ГЕЙМПЛЕЙ",
-        ft_title: "ЧТО ЖДЁТ В ТУМАНЕ",
-        ft_1_t: "Японский фольклорный хоррор",
-        ft_1_p: "Вдохновлено синтоистскими ритуалами, проклятыми горными легендами и символикой красных паучьих лилий.",
-        ft_2_t: "Ветвящиеся судьбы",
-        ft_2_p: "Каждое решение в тумане влияет на доверие между девушками и определяет, кто переживёт эту ночь.",
-        ft_3_t: "Хроники святилища",
-        ft_3_p: "Собирайте утерянные записи, ритуальные талисманы и досье, чтобы сложить правду о жертвоприношении.",
-        foot_note: "Создаётся с душой и бессонными ночами разработчиком semiesha. Подписывайтесь, чтобы следить за дневниками разработки Bokyaku и новых игр Soonami Dev."
+        page_title: "БУДУЩИЕ ПРОЕКТЫ",
+        page_sub: "Краткий взгляд на игры, которые semiesha планирует развивать после Bokyaku.",
+        p1_genre: "УЮТ И ТЁМНАЯ МИСТИКА",
+        p1_sub: "Алхимия, уютная лавочка и тайна чердака",
+        p1_desc: "История об алхимике-ведьмочке Дестини, которая содержит собственную лавочку в уютной деревне. Однажды она случайно обнаруживает, что на её чердаке поселился кто-то незваный — а в самой деревне тем временем начинают появляться загадочные сгустки тьмы.",
+        p1_t1: "// ПРОТАГОНИСТ: ДЕСТИНИ",
+        p1_t2: "// АТМОСФЕРА: УЮТНАЯ ДЕРЕВНЯ И ТЬМА",
+        p2_genre: "ДЕТЕКТИВНАЯ СЕРИЯ // США",
+        p2_title: "ХЛОЯ РИД — ЧАСТЬ 1",
+        p2_sub: "Детективная серия игр о юной сыщице из США",
+        p2_desc: "Первая часть детективной серии о Хлое Рид — юной сыщице из США, проходящей обучение на реставратора и архивиста в родном уютном городке. Не успев завершить учёбу, она оказывается втянута в запутанные дела, разгадать которые под силу только ей. Смена обличий, имён, опасности, тайны и слежка.",
+        p2_t1: "// СМЕНА ОБЛИЧИЙ И ИМЁН",
+        p2_t2: "// СЛЕЖКА, ТАЙНЫ И ОПАСНОСТИ",
+        p2_t3: "// СЕРИЯ ИГР: ЧАСТЬ 1",
+        btn_back: "← На главную (Bokyaku)",
+        btn_chars: "Архив персонажей Bokyaku"
       }
     };
 
@@ -1215,51 +519,6 @@
 
     const savedLang = localStorage.getItem('soonami_lang') || 'en';
     setLang(savedLang);
-
-    const petalsContainer = document.getElementById('petals');
-    for (let i = 0; i < 20; i++) {
-      const petal = document.createElement('div');
-      petal.className = 'petal';
-      petal.style.left = Math.random() * 100 + 'vw';
-      petal.style.animationDuration = (9 + Math.random() * 12) + 's';
-      petal.style.animationDelay = (Math.random() * 10) + 's';
-      petal.style.transform = `scale(${0.6 + Math.random() * 0.7})`;
-      petalsContainer.appendChild(petal);
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    function openLightbox(src, caption) {
-      const img = document.getElementById('lightboxImg');
-      fetch(src, { method: 'HEAD' }).then(res => {
-        if (res.ok) {
-          img.src = src;
-          document.getElementById('lightboxCaption').textContent = caption;
-          document.getElementById('lightbox').classList.add('open');
-        }
-      }).catch(() => {});
-    }
-
-    function closeLightbox(e) {
-      if (e.target.id === 'lightbox') {
-        e.currentTarget.classList.remove('open');
-      }
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        document.getElementById('lightbox').classList.remove('open');
-      }
-    });
   </script>
 </body>
 </html>
