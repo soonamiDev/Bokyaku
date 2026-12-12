@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Future Projects — Soonami Dev | Bokyaku, Moonlight Brews, Chloe Reed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+JP:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #09080c;
+      --bg-card: #120f16;
+      --bg-panel: #19141f;
+      --crimson: #8e1c2b;
+      --crimson-bright: #c92a3e;
+      --rose-muted: #9e6b74;
+      --gold-dust: #d8c7b3;
+      --text-main: #e8dfd5;
+      --text-dim: #9c9196;
+      --border-ornament: rgba(158, 107, 116, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(142, 28, 43, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 85% 60%, rgba(45, 32, 54, 0.25) 0%, transparent 50%);
+    }
+
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      opacity: 0.04;
+      background-image: radial-gradient(circle at 10px 10px, #d8c7b3 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .mist-drift {
+      position: fixed;
+      inset: -15% -20%;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 55% 35% at 20% 75%, rgba(216, 199, 179, 0.05), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 35%, rgba(142, 28, 43, 0.08), transparent 70%);
+      animation: mistMove 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes mistMove {
+      0% { transform: translate3d(-2%, 1%, 0) scale(1); }
+      50% { transform: translate3d(2.5%, -1.5%, 0) scale(1.04); }
+      100% { transform: translate3d(-1.5%, -2%, 0) scale(1.02); }
+    }
+
+    .fog-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: linear-gradient(180deg, rgba(9,8,12,0.18) 0%, rgba(25,20,31,0.32) 55%, rgba(9,8,12,0.92) 100%);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(9, 8, 12, 0.88);
+      border-bottom: 1px solid var(--border-ornament);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--gold-dust);
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      font-size: 1.2rem;
+    }
+
+    .brand-kanji {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.9rem;
+      color: var(--crimson-bright);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-dust);
+      text-decoration: none;
+      border: 1px solid var(--border-ornament);
+      background: var(--bg-panel);
+      padding: 0.5rem 0.95rem;
+      transition: all 0.25s ease;
+    }
+
+    .nav-link:hover {
+      border-color: var(--crimson-bright);
+      background: rgba(142, 28, 43, 0.25);
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 2rem;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      animation: fadeIn 0.7s ease;
+    }
+
+    .page-header span {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.25em;
+      color: var(--crimson-bright);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      color: var(--gold-dust);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.6rem;
+    }
+
+    .page-header p {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 1.22rem;
+      color: var(--text-dim);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-ornament);
+      padding: 2.2rem;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 2.2rem;
+      align-items: center;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--crimson-bright);
+    }
+
+    .project-cover {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: radial-gradient(circle at center, #25192b 0%, #0b080e 100%);
+      border: 1px solid var(--border-ornament);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cover-placeholder {
+      text-align: center;
+      padding: 1.2rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--rose-muted);
+    }
+
+    .project-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-ornament);
+      color: var(--gold-dust);
+    }
+
+    .badge.accent {
+      border-color: var(--crimson-bright);
+      color: #f09aa5;
+    }
+
+    .project-card h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      color: var(--gold-dust);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.35rem;
+    }
+
+    .project-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      color: var(--rose-muted);
+      margin-bottom: 1.1rem;
+      text-transform: uppercase;
+    }
+
+    .project-desc {
+      font-size: 1.22rem;
+      color: var(--text-main);
+      margin-bottom: 1.2rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-top: 1px solid var(--border-ornament);
+      padding-top: 1rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+    }
+
+    .bottom-nav {
+      margin-top: 3rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.8rem;
+      text-decoration: none;
+      border: 1px solid var(--rose-muted);
+      background: var(--bg-panel);
+      color: var(--gold-dust);
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--crimson-bright);
+      background: rgba(142, 28, 43, 0.25);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      margin-top: 5rem;
+      border-top: 1px solid var(--border-ornament);
+      background: rgba(12, 10, 16, 0.95);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: #665d63;
+      letter-spacing: 0.12em;
+    }
+
+    @media (max-width: 860px) {
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <div class="mist-drift"></div>
+  <div class="fog-layer"></div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <span class="brand-title">SOONAMI DEV</span>
+        <span class="brand-kanji">忘却</span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="nav-link">← Bokyaku Main</a>
+        <a href="characters.html" class="nav-link">Characters</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <span>SOONAMI DEV // STUDIO ROADMAP</span>
+      <h1>FUTURE PROJECTS</h1>
+      <p>
+        Краткий взгляд на игры, которые <strong>semiesha</strong> планирует развивать после <em>Bokyaku</em>.
+      </p>
+    </div>
+
+    <div class="projects-list">
+      <!-- PROJECT 1: MOONLIGHT BREWS -->
+      <article class="project-card">
+        <div class="project-cover">
+          <img src="project-moonlight.png" alt="Moonlight Brews" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <div class="cover-placeholder" style="display:none;">
+            [ CONCEPT ART: project-moonlight.png ]<br><br>
+            Положите project-moonlight.png рядом с projects.html
+          </div>
+        </div>
+        <div>
+          <div class="project-meta-top">
+            <span class="badge accent">PROJECT 01 // IN CONCEPT</span>
+            <span class="badge">COZY &amp; DARK MYSTERY</span>
+          </div>
+          <h2>MOONLIGHT BREWS</h2>
+          <div class="project-sub">Алхимия, уютная лавочка и тайна чердака</div>
+          <p class="project-desc">
+            История об алхимике-ведьмочке <strong>Дестини</strong>, которая содержит собственную лавочку в уютной деревне. Однажды она случайно обнаруживает, что на её чердаке поселился кто-то незваный — а в самой деревне тем временем начинают появляться загадочные сгустки тьмы.
+          </p>
+          <div class="project-tags">
+            <span>// ПРОТАГОНИСТ: ДЕСТИНИ</span>
+            <span>// АТМОСФЕРА: УЮТНАЯ ДЕРЕВНЯ &amp; ТЬМА</span>
+            <span>// СТУДИЯ: SOONAMI DEV</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 2: CHLOE REED -->
+      <article class="project-card">
+        <div class="project-cover">
+          <img src="project-chloe.png" alt="Chloe Reed — Part 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <div class="cover-placeholder" style="display:none;">
+            [ CONCEPT ART: project-chloe.png ]<br><br>
+            Положите project-chloe.png рядом с projects.html
+          </div>
+        </div>
+        <div>
+          <div class="project-meta-top">
+            <span class="badge accent">PROJECT 02 // PART 1 IN CONCEPT</span>
+            <span class="badge">DETECTIVE SERIES // USA</span>
+          </div>
+          <h2>ХЛОЯ РИД — ЧАСТЬ 1</h2>
+          <div class="project-sub">Детективная серия игр о юной сыщице из США</div>
+          <p class="project-desc">
+            Первая часть детективной серии о <strong>Хлое Рид</strong> — юной сыщице из США, проходящей обучение на реставратора и архивиста в родном уютном городке. Не успев завершить учёбу, она оказывается втянута в запутанные дела, разгадать которые под силу только ей.
+          </p>
+          <div class="project-tags">
+            <span>// СМЕНА ОБЛИЧИЙ И ИМЁН</span>
+            <span>// СЛЕЖКА, ТАЙНЫ И ОПАСНОСТИ</span>
+            <span>// СЕРИЯ ИГР: ЧАСТЬ 1</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="bottom-nav">
+      <a href="index.html" class="btn">← На главную (Bokyaku)</a>
+      <a href="characters.html" class="btn">Архив персонажей Bokyaku</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 SOONAMI DEV (SEMIESHA) — ALL RIGHTS RESERVED.
+  </footer>
+</body>
+</html>
